@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrowers | Library Management System</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/borrowers.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Library System</h2>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="../dashboard.html" class="nav-item">Dashboard</a>
+            <a href="books.html" class="nav-item">Books</a>
+            <a href="borrowers.html" class="nav-item active">Borrowers</a>
+            <a href="borrowing.html" class="nav-item">Borrowing</a>
+            <a href="returns.html" class="nav-item">Returns</a>
+            <a href="transactions.html" class="nav-item">Transactions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">Sign Out</button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Borrower Management</h1>
+                <p>Manage registered library borrowers.</p>
+            </div>
+
+            <button id="addBorrowerBtn" class="primary-btn">
+                + Add Borrower
+            </button>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- Borrower Statistics -->
+            <section class="borrower-summary">
+
+                <div class="summary-card">
+                    <span>Total Borrowers</span>
+                    <strong id="totalBorrowers">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>With Email Address</span>
+                    <strong id="borrowersWithEmail">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>With Phone Number</span>
+                    <strong id="borrowersWithPhone">0</strong>
+                </div>
+
+            </section>
+
+            <!-- Borrower Collection -->
+            <section class="borrowers-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Registered Borrowers</h2>
+                        <p>View, search, and manage borrower records.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchBorrowers"
+                        placeholder="Search by name, email, or phone..."
+                        aria-label="Search borrowers"
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Date Registered</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="borrowersTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Loading borrowers...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Add/Edit Borrower Modal -->
+<div id="borrowerModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Borrower</h2>
+
+            <button
+                type="button"
+                id="closeModalBtn"
+                class="close-btn"
+                aria-label="Close modal"
+            >
+                &times;
+            </button>
+        </div>
+
+        <form id="borrowerForm">
+
+            <input type="hidden" id="borrowerId">
+
+            <label for="borrowerName">Full Name</label>
+            <input
+                type="text"
+                id="borrowerName"
+                placeholder="Enter full name"
+                maxlength="120"
+                required
+            >
+
+            <label for="borrowerEmail">Email Address</label>
+            <input
+                type="email"
+                id="borrowerEmail"
+                placeholder="Enter email address"
+                maxlength="100"
+            >
+
+            <label for="borrowerPhone">Phone Number</label>
+            <input
+                type="tel"
+                id="borrowerPhone"
+                placeholder="Enter phone number"
+                maxlength="30"
+            >
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelBorrowerBtn"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Borrower
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/borrowers.js"></script>
+
+</body>
+</html>
