@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Library Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>Library System</h2>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">Dashboard</a>
+            <a href="pages/books.html" class="nav-item">Books</a>
+            <a href="pages/borrowers.html" class="nav-item">Borrowers</a>
+            <a href="pages/borrowing.html" class="nav-item">Borrowing</a>
+            <a href="pages/returns.html" class="nav-item">Returns</a>
+            <a href="pages/transactions.html" class="nav-item">Transactions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Library Management System Overview</p>
+            </div>
+            <span id="currentDate"></span>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-section">
+                <h2>Welcome, Administrator</h2>
+                <p>Here's an overview of your library's current records.</p>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>Total Book Titles</span>
+                    <strong id="totalTitles">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Book Copies</span>
+                    <strong id="totalBooks">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Available Copies</span>
+                    <strong id="availableBooks">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Borrowed Books</span>
+                    <strong id="borrowedBooks">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Registered Borrowers</span>
+                    <strong id="totalBorrowers">0</strong>
+                </div>
+
+            </div>
+
+            <section class="dashboard-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Latest borrowing and return activities.</p>
+                    </div>
+                    <a href="pages/transactions.html">View All</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Borrower</th>
+                                <th>Book</th>
+                                <th>Borrow Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentTransactions">
+                            <tr>
+                                <td colspan="5">Loading transactions...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
