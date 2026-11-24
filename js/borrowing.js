@@ -1,13 +1,7 @@
 
-let borrowers = [];
-let availableBooks = [];
-let activeLoans = [];
-
-
-// ========================================
-// QUEUE DATA STRUCTURE
-// First In, First Out (FIFO)
-// ========================================
+/* ========================================
+   BORROWING QUEUE - FIFO
+======================================== */
 
 class BorrowingQueue {
     constructor() {
@@ -22,24 +16,23 @@ class BorrowingQueue {
         return this.items.shift();
     }
 
-    isEmpty() {
-        return this.items.length === 0;
-    }
-
-    size() {
+    get size() {
         return this.items.length;
     }
 
     getAll() {
         return [...this.items];
     }
+
+    isEmpty() {
+        return this.items.length === 0;
+    }
 }
 
 
-// ========================================
-// STACK DATA STRUCTURE
-// Last In, First Out (LIFO)
-// ========================================
+/* ========================================
+   BORROWING ACTION STACK - LIFO
+======================================== */
 
 class BorrowingActionStack {
     constructor() {
@@ -54,29 +47,32 @@ class BorrowingActionStack {
         return this.items.pop();
     }
 
-    isEmpty() {
-        return this.items.length === 0;
-    }
-
-    size() {
+    get size() {
         return this.items.length;
     }
 
-    peek() {
-        return this.items[this.items.length - 1] || null;
+    isEmpty() {
+        return this.items.length === 0;
     }
 }
 
 
+/* ========================================
+   GLOBAL VARIABLES
+======================================== */
+
 const borrowingQueue = new BorrowingQueue();
 const borrowingHistory = new BorrowingActionStack();
 
+let borrowers = [];
+let books = [];
+let activeTransactions = [];
 let isProcessingQueue = false;
 
 
-// ========================================
-// HTML ESCAPING
-// ========================================
+/* ========================================
+   HELPER FUNCTIONS
+======================================== */
 
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => {
@@ -85,132 +81,163 @@ function escapeHTML(value) {
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
-            "'": "&#039;"
+            "'": "&#39;"
         };
 
         return entities[character];
     });
 }
 
-
-// ========================================
-// DATE HELPERS
-// ========================================
-
 function getLocalDateString() {
-    const now = new Date();
-
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
+    const date = new Date();
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
 
     return `${year}-${month}-${day}`;
 }
 
-function formatDate(date) {
-    if (!date) return "—";
+function formatDate(value) {
+    if (!value) return "—";
 
-    return new Date(`${date}T00:00:00`).toLocaleDateString();
-}
+    const date = new Date(`${value}T00:00:00`);
 
-
-// ========================================
-// LOAD BORROWERS AND BOOKS
-// ========================================
-
-async function loadBorrowingOptions() {
-    const [borrowerResult, bookResult] = await Promise.all([
-        supabaseClient
-            .from("borrowers")
-            .select("id, full_name")
-            .order("full_name"),
-
-        supabaseClient
-            .from("books")
-            .select("id, title, author, available")
-            .gt("available", 0)
-            .order("title")
-    ]);
-
-    if (borrowerResult.error || bookResult.error) {
-        console.error(
-            "Error loading borrowing options:",
-            borrowerResult.error || bookResult.error
-        );
-
-        alert("Unable to load borrowers or available books.");
-        return;
+    if (Number.isNaN(date.getTime())) {
+        return escapeHTML(value);
     }
 
-    borrowers = borrowerResult.data || [];
-    availableBooks = bookResult.data || [];
+    return date.toLocaleDateString("en-US", {
+        year: "numeric",
+        month: "short",
+        day: "numeric"
+    });
+}
 
-    renderBorrowerOptions();
-    renderBookOptions();
+function showError(message) {
+    alert(message);
 }
 
 
-// ========================================
-// BORROWER DROPDOWN
-// ========================================
+/* ========================================
+   INITIALIZATION
+======================================== */
 
-function renderBorrowerOptions() {
+document.addEventListener("DOMContentLoaded", initializeBorrowingPage);
+
+async function initializeBorrowingPage() {
+    try {
+        const session = await checkAuth();
+
+        if (!session) return;
+
+        const logoutButton = document.getElementById("logoutBtn");
+
+        if (logoutButton) {
+            logoutButton.addEventListener("click", logout);
+        }
+
+        document.getElementById("currentDate").textContent =
+            new Date().toLocaleDateString("en-US", {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
+
+        const dueDateInput = document.getElementById("dueDate");
+        dueDateInput.min = getLocalDateString();
+
+        document.getElementById("borrowingForm")
+            .addEventListener("submit", handleBorrowingSubmit);
+
+        document.getElementById("undoBorrowingBtn")
+            .addEventListener("click", undoLastBorrowing);
+
+        await loadBorrowers();
+        await loadBooks();
+        await loadActiveBorrowings();
+
+        renderQueue();
+        updateStatistics();
+
+    } catch (error) {
+        console.error("Borrowing page initialization failed:", error);
+        showError("Unable to load the borrowing page. Please refresh and try again.");
+    }
+}
+
+
+/* ========================================
+   LOAD BORROWERS
+======================================== */
+
+async function loadBorrowers() {
+    const { data, error } = await supabaseClient
+        .from("borrowers")
+        .select("id, full_name")
+        .order("full_name", { ascending: true });
+
+    if (error) {
+        console.error("Error loading borrowers:", error);
+        throw error;
+    }
+
+    borrowers = data || [];
+
     const select = document.getElementById("borrowerSelect");
 
-    select.innerHTML = `
-        <option value="">Select a borrower</option>
-    `;
-
-    if (borrowers.length === 0) {
-        select.innerHTML = `
-            <option value="">No registered borrowers</option>
-        `;
-        return;
-    }
+    select.innerHTML = '<option value="">Select a borrower</option>';
 
     borrowers.forEach(borrower => {
-        select.innerHTML += `
-            <option value="${borrower.id}">
-                ${escapeHTML(borrower.full_name)}
-            </option>
-        `;
+        const option = document.createElement("option");
+
+        option.value = borrower.id;
+        option.textContent = borrower.full_name;
+
+        select.appendChild(option);
     });
 }
 
 
-// ========================================
-// BOOK DROPDOWN
-// ========================================
+/* ========================================
+   LOAD AVAILABLE BOOKS
+======================================== */
 
-function renderBookOptions() {
-    const select = document.getElementById("bookSelect");
+async function loadBooks() {
+    const { data, error } = await supabaseClient
+        .from("books")
+        .select("id, title, author, quantity, available")
+        .gt("available", 0)
+        .order("title", { ascending: true });
 
-    select.innerHTML = `
-        <option value="">Select an available book</option>
-    `;
-
-    if (availableBooks.length === 0) {
-        select.innerHTML = `
-            <option value="">No available books</option>
-        `;
-        return;
+    if (error) {
+        console.error("Error loading books:", error);
+        throw error;
     }
 
-    availableBooks.forEach(book => {
-        select.innerHTML += `
-            <option value="${book.id}">
-                ${escapeHTML(book.title)} (${book.available} available)
-            </option>
-        `;
+    books = data || [];
+
+    const select = document.getElementById("bookSelect");
+
+    select.innerHTML = '<option value="">Select an available book</option>';
+
+    books.forEach(book => {
+        const option = document.createElement("option");
+
+        option.value = book.id;
+        option.textContent =
+            `${book.title} — ${book.author} (${book.available} available)`;
+
+        select.appendChild(option);
     });
 }
 
 
-// ========================================
-// ADD REQUEST TO QUEUE
-// ========================================
+/* ========================================
+   HANDLE BORROWING FORM
+======================================== */
 
-function addToBorrowingQueue(event) {
+function handleBorrowingSubmit(event) {
     event.preventDefault();
 
     const borrowerId = document.getElementById("borrowerSelect").value;
@@ -218,12 +245,12 @@ function addToBorrowingQueue(event) {
     const dueDate = document.getElementById("dueDate").value;
 
     if (!borrowerId || !bookId || !dueDate) {
-        alert("Please complete all borrowing fields.");
+        showError("Please complete all borrowing fields.");
         return;
     }
 
-    if (dueDate <= getLocalDateString()) {
-        alert("The due date must be later than today.");
+    if (dueDate < getLocalDateString()) {
+        showError("The due date cannot be earlier than today.");
         return;
     }
 
@@ -231,27 +258,24 @@ function addToBorrowingQueue(event) {
         item => String(item.id) === String(borrowerId)
     );
 
-    const book = availableBooks.find(
+    const book = books.find(
         item => String(item.id) === String(bookId)
     );
 
     if (!borrower || !book) {
-        alert("The selected borrower or book is no longer available.");
+        showError("The selected borrower or book is no longer available.");
         return;
     }
 
-    const request = {
+    borrowingQueue.enqueue({
         borrowerId: borrower.id,
         borrowerName: borrower.full_name,
         bookId: book.id,
         bookTitle: book.title,
         dueDate: dueDate
-    };
-
-    borrowingQueue.enqueue(request);
+    });
 
     document.getElementById("borrowingForm").reset();
-
     document.getElementById("dueDate").min = getLocalDateString();
 
     renderQueue();
@@ -261,9 +285,9 @@ function addToBorrowingQueue(event) {
 }
 
 
-// ========================================
-// DISPLAY QUEUE
-// ========================================
+/* ========================================
+   RENDER BORROWING QUEUE
+======================================== */
 
 function renderQueue() {
     const table = document.getElementById("queueTable");
@@ -271,6 +295,8 @@ function renderQueue() {
 
     document.getElementById("queueCount").textContent =
         `${requests.length} ${requests.length === 1 ? "request" : "requests"}`;
+
+    table.innerHTML = "";
 
     if (requests.length === 0) {
         table.innerHTML = `
@@ -280,38 +306,39 @@ function renderQueue() {
                 </td>
             </tr>
         `;
+
         return;
     }
 
-    table.innerHTML = requests.map((request, index) => `
-        <tr>
+    requests.forEach((request, index) => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
             <td>${index + 1}</td>
             <td>${escapeHTML(request.borrowerName)}</td>
             <td>${escapeHTML(request.bookTitle)}</td>
             <td>${formatDate(request.dueDate)}</td>
             <td>
-                <span class="status-badge status-queued">
-                    Queued
-                </span>
+                <span class="status-badge status-queued">Queued</span>
             </td>
-        </tr>
-    `).join("");
+        `;
+
+        table.appendChild(row);
+    });
 }
 
 
-// ========================================
-// PROCESS BORROWING QUEUE
-// ========================================
+/* ========================================
+   PROCESS QUEUE - FIFO
+======================================== */
 
 async function processBorrowingQueue() {
-    if (isProcessingQueue) {
-        return;
-    }
+    if (isProcessingQueue) return;
 
     isProcessingQueue = true;
 
-    const button = document.getElementById("queueBorrowingBtn");
-    button.disabled = true;
+    const submitButton = document.getElementById("queueBorrowingBtn");
+    submitButton.disabled = true;
 
     try {
         while (!borrowingQueue.isEmpty()) {
@@ -320,180 +347,137 @@ async function processBorrowingQueue() {
             renderQueue();
             updateStatistics();
 
-            const success = await processBorrowingRequest(request);
+            try {
+                await processBorrowingRequest(request);
+            } catch (error) {
+                console.error("Borrowing request failed:", error);
 
-            if (success) {
-                alert(
-                    `${request.bookTitle} was successfully borrowed by ${request.borrowerName}.`
+                showError(
+                    `Unable to process the borrowing request for "${request.bookTitle}". ${error.message}`
                 );
             }
         }
     } finally {
         isProcessingQueue = false;
-        button.disabled = false;
+        submitButton.disabled = false;
+
+        await loadBooks();
+        await loadActiveBorrowings();
 
         renderQueue();
         updateStatistics();
-
-        await Promise.all([
-            loadBorrowingOptions(),
-            loadActiveBorrowings()
-        ]);
     }
 }
 
 
-// ========================================
-// PROCESS ONE BORROWING REQUEST
-// ========================================
+/* ========================================
+   PROCESS ONE BORROWING REQUEST
+======================================== */
 
 async function processBorrowingRequest(request) {
-
-    // Verify that the borrower still exists.
-    const { data: borrower, error: borrowerError } = await supabaseClient
-        .from("borrowers")
-        .select("id")
-        .eq("id", request.borrowerId)
-        .maybeSingle();
-
-    if (borrowerError || !borrower) {
-        alert("Borrowing failed: The selected borrower no longer exists.");
-        return false;
-    }
-
-    // Fetch the latest available quantity.
     const { data: book, error: bookError } = await supabaseClient
         .from("books")
-        .select("id, title, available")
+        .select("id, title, quantity, available")
         .eq("id", request.bookId)
-        .maybeSingle();
+        .single();
 
-    if (bookError || !book || book.available < 1) {
-        alert(
-            `Borrowing failed: ${request.bookTitle} is no longer available.`
-        );
-        return false;
+    if (bookError || !book) {
+        throw new Error("The selected book could not be found.");
     }
 
-    // Create the borrowing transaction.
+    if (book.available < 1) {
+        throw new Error("There are no available copies of this book.");
+    }
+
     const { data: transaction, error: transactionError } =
         await supabaseClient
             .from("borrow_transactions")
-            .insert([{
+            .insert({
                 borrower_id: request.borrowerId,
                 book_id: request.bookId,
                 borrow_date: getLocalDateString(),
                 due_date: request.dueDate,
                 status: "Borrowed"
-            }])
-            .select("id")
+            })
+            .select("id, borrower_id, book_id, borrow_date, due_date, status")
             .single();
 
-    if (transactionError) {
-        console.error("Borrowing transaction error:", transactionError);
-        alert("Unable to create the borrowing transaction.");
-        return false;
+    if (transactionError || !transaction) {
+        throw new Error(
+            transactionError?.message || "Could not create the borrowing record."
+        );
     }
 
-    // Decrease the available book quantity.
+    const newAvailable = Number(book.available) - 1;
+
     const { data: updatedBook, error: updateError } = await supabaseClient
         .from("books")
-        .update({
-            available: book.available - 1
-        })
-        .eq("id", request.bookId)
+        .update({ available: newAvailable })
+        .eq("id", book.id)
         .eq("available", book.available)
         .select("id")
         .maybeSingle();
 
     if (updateError || !updatedBook) {
-        // Roll back the transaction if the quantity update fails.
-        const { error: rollbackError } = await supabaseClient
+        await supabaseClient
             .from("borrow_transactions")
             .delete()
             .eq("id", transaction.id);
 
-        if (rollbackError) {
-            console.error("Transaction rollback error:", rollbackError);
-        }
-
-        alert(
-            "Borrowing could not be completed. The book availability may have changed. Please try again."
+        throw new Error(
+            "The book inventory changed or could not be updated. Please try again."
         );
-
-        return false;
     }
 
-    // Store the successful borrowing in the Stack.
     borrowingHistory.push({
         transactionId: transaction.id,
-        bookId: request.bookId
+        bookId: book.id
     });
-
-    updateUndoButton();
-
-    return true;
 }
 
 
-// ========================================
-// LOAD ACTIVE BORROWINGS
-// ========================================
+/* ========================================
+   LOAD ACTIVE BORROWINGS
+======================================== */
 
 async function loadActiveBorrowings() {
-    const table = document.getElementById("activeBorrowingsTable");
-
-    table.innerHTML = `
-        <tr>
-            <td colspan="5" class="empty-message">
-                Loading borrowings...
-            </td>
-        </tr>
-    `;
-
     const { data, error } = await supabaseClient
         .from("borrow_transactions")
         .select(`
             id,
+            borrower_id,
+            book_id,
             borrow_date,
             due_date,
             status,
-            returned_at,
             borrower:borrowers(full_name),
             book:books(title)
         `)
         .eq("status", "Borrowed")
-        .order("created_at", { ascending: false });
+        .order("borrow_date", { ascending: false });
 
     if (error) {
         console.error("Error loading active borrowings:", error);
-
-        table.innerHTML = `
-            <tr>
-                <td colspan="5" class="empty-message">
-                    Unable to load borrowing records.
-                </td>
-            </tr>
-        `;
-
-        return;
+        throw error;
     }
 
-    activeLoans = data || [];
+    activeTransactions = data || [];
 
     renderActiveBorrowings();
     updateStatistics();
 }
 
 
-// ========================================
-// DISPLAY ACTIVE BORROWINGS
-// ========================================
+/* ========================================
+   RENDER ACTIVE BORROWINGS
+======================================== */
 
 function renderActiveBorrowings() {
     const table = document.getElementById("activeBorrowingsTable");
 
-    if (activeLoans.length === 0) {
+    table.innerHTML = "";
+
+    if (activeTransactions.length === 0) {
         table.innerHTML = `
             <tr>
                 <td colspan="5" class="empty-message">
@@ -501,49 +485,74 @@ function renderActiveBorrowings() {
                 </td>
             </tr>
         `;
+
         return;
     }
 
     const today = getLocalDateString();
 
-    table.innerHTML = activeLoans.map(loan => {
-        const isOverdue = loan.due_date < today;
+    activeTransactions.forEach(transaction => {
+        const isOverdue = transaction.due_date < today;
 
-        return `
-            <tr>
-                <td>
-                    ${escapeHTML(loan.borrower?.full_name || "Unknown")}
-                </td>
+        const statusClass = isOverdue
+            ? "status-overdue"
+            : "status-borrowed";
 
-                <td>
-                    ${escapeHTML(loan.book?.title || "Unknown")}
-                </td>
+        const statusText = isOverdue
+            ? "Overdue"
+            : "Borrowed";
 
-                <td>${formatDate(loan.borrow_date)}</td>
+        const row = document.createElement("tr");
 
-                <td>${formatDate(loan.due_date)}</td>
-
-                <td>
-                    <span class="status-badge ${
-                        isOverdue ? "status-overdue" : "status-borrowed"
-                    }">
-                        ${isOverdue ? "Overdue" : "Borrowed"}
-                    </span>
-                </td>
-            </tr>
+        row.innerHTML = `
+            <td>${escapeHTML(transaction.borrower?.full_name || "Unknown borrower")}</td>
+            <td>${escapeHTML(transaction.book?.title || "Unknown book")}</td>
+            <td>${formatDate(transaction.borrow_date)}</td>
+            <td>${formatDate(transaction.due_date)}</td>
+            <td>
+                <span class="status-badge ${statusClass}">
+                    ${statusText}
+                </span>
+            </td>
         `;
-    }).join("");
+
+        table.appendChild(row);
+    });
 }
 
 
-// ========================================
-// UNDO LAST BORROWING
-// Uses Stack: Last In, First Out
-// ========================================
+/* ========================================
+   UPDATE STATISTICS
+======================================== */
+
+function updateStatistics() {
+    const today = getLocalDateString();
+
+    const overdueCount = activeTransactions.filter(
+        transaction => transaction.due_date < today
+    ).length;
+
+    document.getElementById("activeBorrowings").textContent =
+        activeTransactions.length;
+
+    document.getElementById("overdueBorrowings").textContent =
+        overdueCount;
+
+    document.getElementById("queuedRequests").textContent =
+        borrowingQueue.size;
+
+    document.getElementById("undoBorrowingBtn").disabled =
+        borrowingHistory.isEmpty();
+}
+
+
+/* ========================================
+   UNDO LAST BORROWING - LIFO
+======================================== */
 
 async function undoLastBorrowing() {
     if (borrowingHistory.isEmpty()) {
-        alert("There is no borrowing action to undo.");
+        showError("There is no borrowing action to undo.");
         return;
     }
 
@@ -551,183 +560,87 @@ async function undoLastBorrowing() {
         "Are you sure you want to undo the most recent borrowing?"
     );
 
-    if (!confirmed) {
-        return;
-    }
+    if (!confirmed) return;
 
-    const button = document.getElementById("undoBorrowingBtn");
-    button.disabled = true;
+    const undoButton = document.getElementById("undoBorrowingBtn");
+    undoButton.disabled = true;
+
+    const action = borrowingHistory.pop();
 
     try {
-        const lastAction = borrowingHistory.peek();
-
-        // Check that the transaction is still active.
         const { data: transaction, error: transactionError } =
             await supabaseClient
                 .from("borrow_transactions")
-                .select("id, book_id, status, returned_at")
-                .eq("id", lastAction.transactionId)
+                .select("id, book_id, status")
+                .eq("id", action.transactionId)
+                .eq("status", "Borrowed")
                 .maybeSingle();
 
-        if (transactionError || !transaction ||
-            transaction.status !== "Borrowed" ||
-            transaction.returned_at) {
-
-            alert(
-                "This borrowing can no longer be undone because its transaction has changed."
+        if (transactionError || !transaction) {
+            throw new Error(
+                "This borrowing record no longer exists or has already been returned."
             );
-
-            borrowingHistory.pop();
-            return;
         }
 
-        // Fetch current book availability.
         const { data: book, error: bookError } = await supabaseClient
             .from("books")
-            .select("id, available, quantity")
-            .eq("id", lastAction.bookId)
-            .maybeSingle();
+            .select("id, quantity, available")
+            .eq("id", transaction.book_id)
+            .single();
 
         if (bookError || !book) {
-            alert("Unable to find the associated book.");
-            return;
+            throw new Error("The related book could not be found.");
         }
 
-        // Restore one available copy.
+        if (Number(book.available) >= Number(book.quantity)) {
+            throw new Error("The book inventory is already at its maximum quantity.");
+        }
+
+        const restoredAvailable = Number(book.available) + 1;
+
         const { data: updatedBook, error: updateError } =
             await supabaseClient
                 .from("books")
-                .update({
-                    available: book.available + 1
-                })
+                .update({ available: restoredAvailable })
                 .eq("id", book.id)
                 .eq("available", book.available)
-                .lte("quantity", book.quantity)
                 .select("id")
                 .maybeSingle();
 
         if (updateError || !updatedBook) {
-            alert("Unable to restore book availability. Please try again.");
-            return;
+            throw new Error("Could not restore the book's available quantity.");
         }
 
-        // Delete the borrowing transaction.
         const { error: deleteError } = await supabaseClient
             .from("borrow_transactions")
             .delete()
-            .eq("id", lastAction.transactionId)
+            .eq("id", transaction.id)
             .eq("status", "Borrowed");
 
         if (deleteError) {
-            console.error("Undo transaction error:", deleteError);
-
-            // Attempt to restore the previous book quantity.
-            const { error: rollbackError } = await supabaseClient
+            await supabaseClient
                 .from("books")
-                .update({
-                    available: book.available
-                })
+                .update({ available: book.available })
                 .eq("id", book.id)
-                .eq("available", book.available + 1);
+                .eq("available", restoredAvailable);
 
-            if (rollbackError) {
-                console.error("Undo rollback error:", rollbackError);
-            }
-
-            alert("Unable to undo the borrowing transaction.");
-            return;
+            throw new Error("Could not remove the borrowing record.");
         }
 
-        borrowingHistory.pop();
+        await loadBooks();
+        await loadActiveBorrowings();
 
-        alert("The most recent borrowing has been undone.");
+        showError("The most recent borrowing has been undone.");
 
-        updateUndoButton();
+    } catch (error) {
+        console.error("Undo borrowing failed:", error);
 
-        await Promise.all([
-            loadBorrowingOptions(),
-            loadActiveBorrowings()
-        ]);
+        // Restore the action to the stack if undo did not complete.
+        borrowingHistory.push(action);
+
+        showError(error.message || "Unable to undo the borrowing.");
 
     } finally {
-        updateUndoButton();
+        updateStatistics();
     }
 }
-
-
-// ========================================
-// UPDATE STATISTICS
-// ========================================
-
-function updateStatistics() {
-    const today = getLocalDateString();
-
-    const overdueCount = activeLoans.filter(
-        loan => loan.due_date < today
-    ).length;
-
-    document.getElementById("activeBorrowings").textContent =
-        activeLoans.length;
-
-    document.getElementById("overdueBorrowings").textContent =
-        overdueCount;
-
-    document.getElementById("queuedRequests").textContent =
-        borrowingQueue.size();
-
-    document.getElementById("queueCount").textContent =
-        `${borrowingQueue.size()} ${
-            borrowingQueue.size() === 1 ? "request" : "requests"
-        }`;
-}
-
-
-// ========================================
-// UNDO BUTTON STATE
-// ========================================
-
-function updateUndoButton() {
-    document.getElementById("undoBorrowingBtn").disabled =
-        borrowingHistory.isEmpty() || isProcessingQueue;
-}
-
-
-// ========================================
-// INITIALIZE PAGE
-// ========================================
-
-document.addEventListener("DOMContentLoaded", async () => {
-
-    const session = await checkAuth();
-
-    if (!session) {
-        return;
-    }
-
-    document.getElementById("logoutBtn")
-        .addEventListener("click", logout);
-
-    document.getElementById("borrowingForm")
-        .addEventListener("submit", addToBorrowingQueue);
-
-    document.getElementById("undoBorrowingBtn")
-        .addEventListener("click", undoLastBorrowing);
-
-    document.getElementById("currentDate").textContent =
-        new Date().toLocaleDateString(undefined, {
-            year: "numeric",
-            month: "long",
-            day: "numeric"
-        });
-
-    document.getElementById("dueDate").min = getLocalDateString();
-
-    await Promise.all([
-        loadBorrowingOptions(),
-        loadActiveBorrowings()
-    ]);
-
-    renderQueue();
-    updateStatistics();
-    updateUndoButton();
-});

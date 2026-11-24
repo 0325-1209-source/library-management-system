@@ -1,33 +1,12 @@
 
 /* ========================================
-   BORROWING SUMMARY
+   BORROWING PAGE
 ======================================== */
 
-.borrowing-summary {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
+/* STATISTICS */
+
+.borrowing-stats {
     margin-bottom: 30px;
-}
-
-.summary-card {
-    background: white;
-    padding: 23px;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
-}
-
-.summary-card span {
-    display: block;
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.summary-card strong {
-    display: block;
-    font-size: 29px;
-    color: #5b21b6;
 }
 
 
@@ -36,29 +15,11 @@
 ======================================== */
 
 .borrowing-section {
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
-    padding: 24px;
     margin-bottom: 25px;
 }
 
-.borrowing-section .section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.borrowing-section .section-header h2 {
-    font-size: 17px;
-    margin-bottom: 6px;
-}
-
-.borrowing-section .section-header p {
-    font-size: 13px;
-    color: #64748b;
+.borrowing-section:last-child {
+    margin-bottom: 0;
 }
 
 
@@ -75,25 +36,29 @@
 .form-group {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .form-group label {
-    margin-bottom: 8px;
-    color: #334155;
     font-size: 13px;
     font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
 }
 
 .form-group input,
 .form-group select {
     width: 100%;
+    min-width: 0;
     padding: 11px 12px;
     border: 1px solid #cbd5e1;
     border-radius: 7px;
-    outline: none;
     background: white;
     color: #1e293b;
+    font-family: Arial, sans-serif;
     font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus,
@@ -122,10 +87,10 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, opacity 0.2s;
 }
 
-.primary-btn:hover {
+.primary-btn:hover:not(:disabled) {
     background: #4c1d95;
 }
 
@@ -140,6 +105,7 @@
     border-radius: 8px;
     background: white;
     color: #475569;
+    font-family: Arial, sans-serif;
     font-size: 13px;
     cursor: pointer;
     transition: background 0.2s;
@@ -160,6 +126,7 @@
 ======================================== */
 
 .queue-count {
+    display: inline-block;
     padding: 7px 11px;
     border-radius: 20px;
     background: #ede9fe;
@@ -174,7 +141,7 @@
    TABLES
 ======================================== */
 
-.table-container {
+.borrowing-section .table-responsive {
     width: 100%;
     overflow-x: auto;
 }
@@ -196,7 +163,6 @@
 .borrowing-section th {
     background: #f8fafc;
     color: #64748b;
-    font-weight: 600;
 }
 
 .borrowing-section td {
@@ -207,7 +173,7 @@
     background: #f8fafc;
 }
 
-.empty-message {
+.borrowing-section .empty-message {
     text-align: center;
     padding: 25px;
     color: #64748b;
@@ -218,7 +184,7 @@
    STATUS BADGES
 ======================================== */
 
-.status-badge {
+.borrowing-section .status-badge {
     display: inline-block;
     padding: 5px 10px;
     border-radius: 20px;
@@ -226,24 +192,19 @@
     font-weight: 600;
 }
 
-.status-borrowed {
+.borrowing-section .status-borrowed {
     background: #fef3c7;
     color: #92400e;
 }
 
-.status-overdue {
+.borrowing-section .status-overdue {
     background: #fee2e2;
     color: #b91c1c;
 }
 
-.status-queued {
+.borrowing-section .status-queued {
     background: #ede9fe;
     color: #5b21b6;
-}
-
-.status-processing {
-    background: #dbeafe;
-    color: #1d4ed8;
 }
 
 
@@ -252,28 +213,24 @@
 ======================================== */
 
 @media (max-width: 1000px) {
-    .borrowing-summary {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .form-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 700px) {
-    .borrowing-summary,
     .form-grid {
         grid-template-columns: 1fr;
-    }
-
-    .borrowing-section {
-        padding: 18px;
     }
 
     .borrowing-section .section-header {
         flex-direction: column;
         align-items: flex-start;
+        gap: 12px;
+    }
+
+    .borrowing-section {
+        padding: 18px;
     }
 
     .form-actions {

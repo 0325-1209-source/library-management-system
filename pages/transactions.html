@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transactions | Library Management System</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/transactions.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>Library System</h2>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="../dashboard.html" class="nav-item">Dashboard</a>
+            <a href="books.html" class="nav-item">Books</a>
+            <a href="borrowers.html" class="nav-item">Borrowers</a>
+            <a href="borrowing.html" class="nav-item">Borrowing</a>
+            <a href="returns.html" class="nav-item">Returns</a>
+            <a href="transactions.html" class="nav-item active">Transactions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Sign Out
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Transaction History</h1>
+                <p>View and monitor all library borrowing and return records.</p>
+            </div>
+
+            <span id="currentDate"></span>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- TRANSACTION STATISTICS -->
+            <section class="stats-grid transaction-stats">
+
+                <div class="stat-card">
+                    <span>Total Transactions</span>
+                    <strong id="totalTransactions">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Currently Borrowed</span>
+                    <strong id="borrowedTransactions">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Returned Books</span>
+                    <strong id="returnedTransactions">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Overdue Books</span>
+                    <strong id="overdueTransactions">0</strong>
+                </div>
+
+            </section>
+
+            <!-- TRANSACTION RECORDS -->
+            <section class="dashboard-section transaction-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>All Transactions</h2>
+                        <p>Complete history of library book transactions.</p>
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="transaction-controls">
+
+                    <div class="search-group">
+                        <input
+                            type="search"
+                            id="transactionSearch"
+                            placeholder="Search borrower or book..."
+                            aria-label="Search transactions"
+                        >
+                    </div>
+
+                    <div class="filter-group">
+                        <select id="statusFilter" aria-label="Filter by status">
+                            <option value="all">All Transactions</option>
+                            <option value="Borrowed">Borrowed</option>
+                            <option value="Returned">Returned</option>
+                            <option value="Overdue">Overdue</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- TRANSACTION TABLE -->
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Borrower</th>
+                                <th>Book Title</th>
+                                <th>Borrow Date</th>
+                                <th>Due Date</th>
+                                <th>Return Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transactionsTable">
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Loading transactions...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="transaction-footer">
+                    <span id="transactionCount">0 transactions</span>
+                </div>
+
+            </section>
+
+        </section>
+    </main>
+
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dataStructures.js"></script>
+<script src="../js/transactions.js"></script>
+
+</body>
+</html>

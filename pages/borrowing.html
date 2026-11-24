@@ -14,6 +14,7 @@
 
 <div class="dashboard-layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
         <div class="sidebar-brand">
             <h2>Library System</h2>
@@ -31,44 +32,48 @@
         </nav>
 
         <div class="sidebar-bottom">
-            <button id="logoutBtn" class="logout-btn">Sign Out</button>
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Sign Out
+            </button>
         </div>
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
 
         <header class="topbar">
             <div>
-                <h1>Borrowing Management</h1>
+                <h1>Borrowing</h1>
                 <p>Process and manage library book loans.</p>
             </div>
+
             <span id="currentDate"></span>
         </header>
 
         <section class="dashboard-content">
 
-            <!-- Borrowing Statistics -->
-            <section class="borrowing-summary">
+            <!-- BORROWING STATISTICS -->
+            <section class="stats-grid borrowing-stats">
 
-                <div class="summary-card">
+                <div class="stat-card">
                     <span>Active Borrowings</span>
                     <strong id="activeBorrowings">0</strong>
                 </div>
 
-                <div class="summary-card">
+                <div class="stat-card">
                     <span>Overdue Borrowings</span>
                     <strong id="overdueBorrowings">0</strong>
                 </div>
 
-                <div class="summary-card">
+                <div class="stat-card">
                     <span>Queued Requests</span>
                     <strong id="queuedRequests">0</strong>
                 </div>
 
             </section>
 
-            <!-- Borrowing Form -->
-            <section class="borrowing-section">
+            <!-- NEW BORROWING -->
+            <section class="dashboard-section borrowing-section">
 
                 <div class="section-header">
                     <div>
@@ -109,11 +114,10 @@
                     </div>
 
                 </form>
-
             </section>
 
-            <!-- Borrowing Queue -->
-            <section class="borrowing-section queue-section">
+            <!-- BORROWING QUEUE -->
+            <section class="dashboard-section borrowing-section">
 
                 <div class="section-header">
                     <div>
@@ -124,7 +128,7 @@
                     <span class="queue-count" id="queueCount">0 requests</span>
                 </div>
 
-                <div class="table-container">
+                <div class="table-responsive">
                     <table>
                         <thead>
                             <tr>
@@ -148,8 +152,8 @@
 
             </section>
 
-            <!-- Active Borrowings -->
-            <section class="borrowing-section">
+            <!-- ACTIVE BORROWINGS -->
+            <section class="dashboard-section borrowing-section">
 
                 <div class="section-header">
                     <div>
@@ -157,12 +161,17 @@
                         <p>Books currently borrowed and not yet returned.</p>
                     </div>
 
-                    <button type="button" id="undoBorrowingBtn" class="secondary-btn" disabled>
+                    <button
+                        type="button"
+                        id="undoBorrowingBtn"
+                        class="secondary-btn"
+                        disabled
+                    >
                         Undo Last Borrowing
                     </button>
                 </div>
 
-                <div class="table-container">
+                <div class="table-responsive">
                     <table>
                         <thead>
                             <tr>
@@ -187,8 +196,8 @@
             </section>
 
         </section>
-
     </main>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
