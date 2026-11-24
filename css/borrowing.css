@@ -1,0 +1,286 @@
+
+/* ========================================
+   BORROWING SUMMARY
+======================================== */
+
+.borrowing-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background: white;
+    padding: 23px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+}
+
+.summary-card span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.summary-card strong {
+    display: block;
+    font-size: 29px;
+    color: #5b21b6;
+}
+
+
+/* ========================================
+   BORROWING SECTIONS
+======================================== */
+
+.borrowing-section {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.borrowing-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.borrowing-section .section-header h2 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.borrowing-section .section-header p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* ========================================
+   BORROWING FORM
+======================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+    color: #1e293b;
+    font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.primary-btn {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #5b21b6;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.primary-btn:hover {
+    background: #4c1d95;
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.secondary-btn {
+    padding: 10px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #475569;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.secondary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   QUEUE
+======================================== */
+
+.queue-count {
+    padding: 7px 11px;
+    border-radius: 20px;
+    background: #ede9fe;
+    color: #5b21b6;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   TABLES
+======================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.borrowing-section table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.borrowing-section th,
+.borrowing-section td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+}
+
+.borrowing-section th {
+    background: #f8fafc;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.borrowing-section td {
+    color: #334155;
+}
+
+.borrowing-section tbody tr:hover {
+    background: #f8fafc;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+}
+
+
+/* ========================================
+   STATUS BADGES
+======================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-borrowed {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.status-queued {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.status-processing {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+    .borrowing-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .borrowing-summary,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .borrowing-section {
+        padding: 18px;
+    }
+
+    .borrowing-section .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+}

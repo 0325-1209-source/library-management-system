@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrowing | Library Management System</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/borrowing.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>Library System</h2>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="../dashboard.html" class="nav-item">Dashboard</a>
+            <a href="books.html" class="nav-item">Books</a>
+            <a href="borrowers.html" class="nav-item">Borrowers</a>
+            <a href="borrowing.html" class="nav-item active">Borrowing</a>
+            <a href="returns.html" class="nav-item">Returns</a>
+            <a href="transactions.html" class="nav-item">Transactions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Borrowing Management</h1>
+                <p>Process and manage library book loans.</p>
+            </div>
+            <span id="currentDate"></span>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- Borrowing Statistics -->
+            <section class="borrowing-summary">
+
+                <div class="summary-card">
+                    <span>Active Borrowings</span>
+                    <strong id="activeBorrowings">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Overdue Borrowings</span>
+                    <strong id="overdueBorrowings">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Queued Requests</span>
+                    <strong id="queuedRequests">0</strong>
+                </div>
+
+            </section>
+
+            <!-- Borrowing Form -->
+            <section class="borrowing-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>New Borrowing</h2>
+                        <p>Select a borrower, book, and due date.</p>
+                    </div>
+                </div>
+
+                <form id="borrowingForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="borrowerSelect">Borrower</label>
+                            <select id="borrowerSelect" required>
+                                <option value="">Select a borrower</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bookSelect">Book</label>
+                            <select id="bookSelect" required>
+                                <option value="">Select an available book</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dueDate">Due Date</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="queueBorrowingBtn" class="primary-btn">
+                            Add to Borrowing Queue
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Borrowing Queue -->
+            <section class="borrowing-section queue-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Borrowing Request Queue</h2>
+                        <p>Requests are processed in the order they are received.</p>
+                    </div>
+
+                    <span class="queue-count" id="queueCount">0 requests</span>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Position</th>
+                                <th>Borrower</th>
+                                <th>Book</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="queueTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    No pending requests.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Active Borrowings -->
+            <section class="borrowing-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Active Borrowings</h2>
+                        <p>Books currently borrowed and not yet returned.</p>
+                    </div>
+
+                    <button type="button" id="undoBorrowingBtn" class="secondary-btn" disabled>
+                        Undo Last Borrowing
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Borrower</th>
+                                <th>Book</th>
+                                <th>Borrow Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activeBorrowingsTable">
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    Loading borrowings...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/borrowing.js"></script>
+
+</body>
+</html>
