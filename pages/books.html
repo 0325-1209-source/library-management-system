@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books | Library Management System</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/books.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>Library System</h2>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+            <a href="../dashboard.html" class="nav-item">Dashboard</a>
+            <a href="books.html" class="nav-item active">Books</a>
+            <a href="borrowers.html" class="nav-item">Borrowers</a>
+            <a href="borrowing.html" class="nav-item">Borrowing</a>
+            <a href="returns.html" class="nav-item">Returns</a>
+            <a href="transactions.html" class="nav-item">Transactions</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">Sign Out</button>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+            <div>
+                <h1>Book Management</h1>
+                <p>Manage the library's book collection.</p>
+            </div>
+
+            <button id="addBookBtn" class="primary-btn">
+                + Add Book
+            </button>
+        </header>
+
+        <section class="dashboard-content">
+
+            <!-- Book Statistics -->
+            <section class="book-summary">
+
+                <div class="summary-card">
+                    <span>Total Book Titles</span>
+                    <strong id="totalTitles">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Total Book Copies</span>
+                    <strong id="totalCopies">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Available Copies</span>
+                    <strong id="availableCopies">0</strong>
+                </div>
+
+            </section>
+
+            <!-- Book Collection -->
+            <section class="books-section">
+
+                <div class="section-header">
+                    <div>
+                        <h2>Book Collection</h2>
+                        <p>View, search, and manage registered books.</p>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="searchBooks"
+                        placeholder="Search by title, author, or ISBN..."
+                        aria-label="Search books"
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>ISBN</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Available</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="booksTable">
+                            <tr>
+                                <td colspan="7" class="empty-message">
+                                    Loading books...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Add/Edit Book Modal -->
+<div id="bookModal" class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Book</h2>
+
+            <button
+                type="button"
+                id="closeModalBtn"
+                class="close-btn"
+                aria-label="Close modal"
+            >
+                &times;
+            </button>
+        </div>
+
+        <form id="bookForm">
+
+            <input type="hidden" id="bookId">
+
+            <label for="bookTitle">Book Title</label>
+            <input type="text" id="bookTitle" required>
+
+            <label for="bookAuthor">Author</label>
+            <input type="text" id="bookAuthor" required>
+
+            <label for="bookISBN">ISBN</label>
+            <input type="text" id="bookISBN">
+
+            <label for="bookCategory">Category</label>
+            <input type="text" id="bookCategory" required>
+
+            <label for="bookQuantity">Quantity</label>
+            <input
+                type="number"
+                id="bookQuantity"
+                min="1"
+                value="1"
+                required
+            >
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelBookBtn"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    Save Book
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/models.js"></script>
+<script src="../js/dataStructures.js"></script>
+<script src="../js/books.js"></script>
+
+</body>
+</html>
