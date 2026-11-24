@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Returns | Library Management System</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/returns.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <h2>Library System</h2>
+            </div>
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard.html" class="nav-item">Dashboard</a>
+                <a href="books.html" class="nav-item">Books</a>
+                <a href="borrowers.html" class="nav-item">Borrowers</a>
+                <a href="borrowing.html" class="nav-item">Borrowing</a>
+                <a href="returns.html" class="nav-item active">Returns</a>
+                <a href="transactions.html" class="nav-item">Transactions</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="logout-btn" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Book Returns</h1>
+                    <p>Manage returned books and monitor overdue loans.</p>
+                </div>
+            </header>
+
+            <section class="dashboard-content">
+
+                <div class="returns-summary">
+                    <div class="summary-card">
+                        <p>Active Borrowings</p>
+                        <h2 id="activeReturnsCount">0</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Overdue Books</p>
+                        <h2 id="overdueReturnsCount">0</h2>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Returned Today</p>
+                        <h2 id="returnedTodayCount">0</h2>
+                    </div>
+                </div>
+
+                <section class="returns-section">
+                    <div class="section-header">
+                        <div>
+                            <h2>Books Awaiting Return</h2>
+                            <p>Process returns for currently borrowed books.</p>
+                        </div>
+
+                        <input
+                            type="search"
+                            id="searchReturns"
+                            placeholder="Search borrower or book..."
+                            aria-label="Search returns"
+                        >
+                    </div>
+
+                    <div class="table-container">
+                        <table class="returns-table">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Borrower</th>
+                                    <th>Borrow Date</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="returnsTable">
+                                <tr>
+                                    <td colspan="6" class="empty-message">
+                                        Loading borrowing records...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/returns.js"></script>
+</body>
+</html>
