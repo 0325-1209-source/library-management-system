@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Borrowers | BOOKHAVEN — The Catalog Bureau</title>
 
     <link rel="stylesheet" href="../css/dashboard.css">
@@ -14,43 +13,47 @@
 
 <div class="bh-layout">
 
-    <!-- HEADER / NAVIGATION -->
+    <!-- HEADER -->
     <header class="bh-header">
 
         <a href="../dashboard.html" class="bh-brand">
             <span class="bh-brand-symbol">B.</span>
-            <span class="bh-brand-name">BOOKHAVEN</span>
+
+            <span class="bh-brand-text">
+                <strong class="bh-brand-name">BOOKHAVEN</strong>
+                <small>THE CATALOG BUREAU</small>
+            </span>
         </a>
 
         <nav class="bh-navigation">
 
             <a href="../dashboard.html" class="bh-nav-link">
-                <span>01</span> DASHBOARD
+                <span>01</span> Overview
             </a>
 
             <a href="books.html" class="bh-nav-link">
-                <span>02</span> BOOKS
+                <span>02</span> Books
             </a>
 
             <a href="borrowers.html" class="bh-nav-link active">
-                <span>03</span> BORROWERS
+                <span>03</span> Borrowers
             </a>
 
             <a href="borrowing.html" class="bh-nav-link">
-                <span>04</span> BORROWING
+                <span>04</span> Borrowing
             </a>
 
             <a href="returns.html" class="bh-nav-link">
-                <span>05</span> RETURNS
+                <span>05</span> Returns
             </a>
 
             <a href="transactions.html" class="bh-nav-link">
-                <span>06</span> TRANSACTIONS
+                <span>06</span> Transactions
             </a>
 
         </nav>
 
-        <button id="logoutBtn" class="bh-logout">
+        <button type="button" id="logoutBtn" class="bh-logout">
             SIGN OUT ↗
         </button>
 
@@ -61,44 +64,34 @@
     <main class="bh-main bh-borrowers-main">
 
         <!-- PAGE META -->
-        <section class="bh-page-meta">
-
-            <div>
-                <p class="bh-eyebrow">
-                    THE CATALOG BUREAU / MEMBERSHIP
-                </p>
-
-                <p class="bh-breadcrumb">
-                    BOOKHAVEN / BORROWER MANAGEMENT
-                </p>
-            </div>
-
-            <p class="bh-page-number">RECORD NO. 003</p>
-
-        </section>
+        <div class="bh-page-meta">
+            <span>COLLECTION MANAGEMENT / BORROWERS</span>
+            <span>RECORD NO. 003</span>
+        </div>
 
 
         <!-- HERO -->
-        <section class="bh-borrowers-hero">
+        <section class="bh-hero bh-borrowers-hero">
 
-            <div class="bh-borrowers-hero-copy">
+            <div class="bh-hero-copy">
 
-                <p class="bh-eyebrow">
-                    THE LIBRARY ARCHIVE · 2026
-                </p>
+                <span class="bh-eyebrow">
+                    <span class="bh-eyebrow-line"></span>
+                    MEMBERSHIP DEPARTMENT — 03
+                </span>
 
                 <h1>
                     People of<br>
                     <em>the Archive.</em>
                 </h1>
 
-                <p class="bh-borrowers-description">
+                <p>
                     Every book has a reader. Maintain the library's
                     membership records, manage registered borrowers,
                     and keep essential contact information organized.
                 </p>
 
-                <div class="bh-borrowers-hero-bottom">
+                <div class="bh-hero-bottom">
                     <span>MEMBERSHIP REGISTER</span>
                     <span>EST. BOOKHAVEN</span>
                 </div>
@@ -106,10 +99,10 @@
             </div>
 
 
-            <div class="bh-borrowers-hero-art">
+            <div class="bh-hero-art bh-borrowers-hero-art">
 
                 <span class="bh-borrowers-art-label">
-                    MEMBERS / 003
+                    ARCHIVE RECORD / 003
                 </span>
 
                 <div class="bh-portrait-frame">
@@ -122,9 +115,10 @@
 
                 </div>
 
-                <p class="bh-borrowers-art-caption">
-                    FIG. 03 — THE READING COMMUNITY
-                </p>
+                <div class="bh-borrowers-art-caption">
+                    <span>FIG. 03</span>
+                    <span>THE READING COMMUNITY</span>
+                </div>
 
             </div>
 
@@ -132,82 +126,85 @@
 
 
         <!-- BORROWER STATISTICS -->
-        <section class="bh-borrower-summary">
+        <section class="bh-stat-section bh-borrower-stat-section">
 
-            <div class="bh-borrower-stat bh-borrower-stat-featured">
+            <div class="bh-section-heading">
 
-                <span class="bh-stat-index">
-                    01 / MEMBERSHIP
-                </span>
+                <div>
+                    <span class="bh-section-index">01 / MEMBERSHIP STATUS</span>
+                    <h2>Member Overview</h2>
+                </div>
 
-                <p>TOTAL BORROWERS</p>
-
-                <strong id="totalBorrowers">0</strong>
-
-                <span class="bh-stat-note">
-                    Registered library members
-                </span>
+                <span class="bh-section-note">LIVE RECORDS</span>
 
             </div>
 
 
-            <div class="bh-borrower-stat">
+            <section class="bh-stat-grid bh-borrower-summary">
 
-                <span class="bh-stat-index">
-                    02 / CONTACT RECORDS
-                </span>
+                <article class="bh-stat bh-borrower-stat bh-borrower-stat-featured">
 
-                <p>WITH EMAIL ADDRESS</p>
+                    <span class="bh-stat-index">01</span>
 
-                <strong id="borrowersWithEmail">0</strong>
+                    <p>TOTAL BORROWERS</p>
 
-                <span class="bh-stat-note">
-                    Members with recorded email
-                </span>
+                    <strong id="totalBorrowers">0</strong>
 
-            </div>
+                    <small>Registered library members</small>
+
+                </article>
 
 
-            <div class="bh-borrower-stat">
+                <article class="bh-stat bh-borrower-stat">
 
-                <span class="bh-stat-index">
-                    03 / CONTACT RECORDS
-                </span>
+                    <span class="bh-stat-index">02</span>
 
-                <p>WITH PHONE NUMBER</p>
+                    <p>WITH EMAIL ADDRESS</p>
 
-                <strong id="borrowersWithPhone">0</strong>
+                    <strong id="borrowersWithEmail">0</strong>
 
-                <span class="bh-stat-note">
-                    Members with recorded phone
-                </span>
+                    <small>Members with recorded email</small>
 
-            </div>
+                </article>
+
+
+                <article class="bh-stat bh-borrower-stat">
+
+                    <span class="bh-stat-index">03</span>
+
+                    <p>WITH PHONE NUMBER</p>
+
+                    <strong id="borrowersWithPhone">0</strong>
+
+                    <small>Members with recorded phone</small>
+
+                </article>
+
+            </section>
 
         </section>
 
 
         <!-- BORROWER COLLECTION -->
-        <section class="bh-borrowers-section">
+        <section class="bh-ledger-section bh-borrowers-section">
 
-            <div class="bh-borrowers-section-heading">
+            <div class="bh-section-heading bh-borrowers-section-heading">
 
                 <div>
-                    <p class="bh-eyebrow">
-                        REGISTER / INDEX 003
-                    </p>
+                    <span class="bh-section-index">02 / MEMBERSHIP REGISTER</span>
 
-                    <h2>
-                        The Member <em>Register.</em>
-                    </h2>
+                    <h2>The Member Register</h2>
 
                     <p class="bh-section-description">
                         View, search, and maintain registered borrower records.
                     </p>
                 </div>
 
-
-                <button id="addBorrowerBtn" class="bh-add-borrower-btn">
+                <button
+                    type="button"
+                    id="addBorrowerBtn"
+                    class="bh-add-borrower-btn"
+                >
                     <span>+</span> ADD NEW BORROWER
                 </button>
 
@@ -218,9 +215,7 @@
             <div class="bh-borrowers-toolbar">
 
                 <div>
-                    <span class="bh-toolbar-label">
-                        MEMBER SEARCH
-                    </span>
+                    <label for="searchBorrowers">SEARCH THE REGISTER</label>
 
                     <p>
                         Search by name, email address, or phone number.
@@ -238,9 +233,9 @@
 
 
             <!-- BORROWERS TABLE -->
-            <div class="bh-borrowers-table-wrap">
+            <div class="bh-table-wrap bh-borrowers-table-wrap">
 
-                <table class="bh-borrowers-table">
+                <table class="bh-table bh-borrowers-table">
 
                     <thead>
                         <tr>
@@ -255,7 +250,7 @@
                     <tbody id="borrowersTable">
 
                         <tr>
-                            <td colspan="5" class="empty-message">
+                            <td colspan="5" class="bh-loading empty-message">
                                 RETRIEVING MEMBER RECORDS...
                             </td>
                         </tr>
@@ -269,16 +264,16 @@
 
             <div class="bh-table-footer">
                 <span>BOOKHAVEN / MEMBERSHIP REGISTER</span>
-                <span>END OF RECORD SECTION</span>
+                <span>ALL REGISTERED MEMBERS ARE DISPLAYED</span>
             </div>
 
         </section>
 
 
         <!-- FOOTER -->
-        <footer class="bh-borrowers-footer">
+        <footer class="bh-footer bh-borrowers-footer">
             <span>BOOKHAVEN — THE CATALOG BUREAU</span>
-            <span>EVERY READER HAS A PLACE.</span>
+            <span>THE MEMBERSHIP REGISTER / 2026</span>
         </footer>
 
     </main>
@@ -294,10 +289,7 @@
         <div class="modal-header">
 
             <div>
-                <p class="bh-eyebrow">
-                    MEMBERSHIP RECORD / ENTRY
-                </p>
-
+                <span class="bh-section-index">MEMBERSHIP RECORD / ENTRY</span>
                 <h2 id="modalTitle">Add New Borrower</h2>
             </div>
 

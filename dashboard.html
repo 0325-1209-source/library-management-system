@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Dashboard | BOOKHAVEN</title>
+    <title>Dashboard | BOOKHAVEN — The Catalog Bureau</title>
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
@@ -20,9 +19,9 @@
 
         <a href="dashboard.html" class="bh-brand">
             <span class="bh-brand-symbol">B.</span>
-            <span class="bh-brand-name">
-                BOOKHAVEN
-                <small>LIBRARY MANAGEMENT SYSTEM</small>
+            <span class="bh-brand-text">
+                <strong class="bh-brand-name">BOOKHAVEN</strong>
+                <small>THE CATALOG BUREAU</small>
             </span>
         </a>
 
@@ -52,8 +51,8 @@
             </a>
         </nav>
 
-        <button id="logoutBtn" class="bh-logout">
-            SIGN OUT <span>↗</span>
+        <button type="button" id="logoutBtn" class="bh-logout">
+            SIGN OUT ↗
         </button>
 
     </header>
@@ -64,24 +63,30 @@
 
         <!-- PAGE IDENTIFICATION -->
         <div class="bh-page-meta">
-            <span>BOOKHAVEN / ADMINISTRATION</span>
+            <span>COLLECTION MANAGEMENT / DASHBOARD</span>
             <span id="currentDate"></span>
         </div>
 
 
         <!-- EDITORIAL HERO -->
-        <section class="bh-hero">
+        <section class="bh-hero bh-dashboard-hero">
 
             <div class="bh-hero-copy">
+
+                <span class="bh-eyebrow">
+                    <span class="bh-eyebrow-line"></span>
+                    THE CATALOG BUREAU — 01
+                </span>
+
                 <h1>
                     The art of<br>
                     keeping <em>knowledge.</em>
                 </h1>
 
                 <p>
-                    Welcome back! Your library's
-                    collections, circulation records, and member
-                    activities are gathered here.
+                    Welcome back. Your library's collections,
+                    circulation records, and member activities
+                    are gathered here.
                 </p>
 
                 <div class="bh-hero-bottom">
@@ -93,7 +98,7 @@
 
 
             <!-- DECORATIVE ARCHIVE PANEL -->
-            <div class="bh-hero-art">
+            <div class="bh-hero-art bh-dashboard-hero-art">
 
                 <div class="bh-art-top">
                     <span>THE ARCHIVE</span>
@@ -133,23 +138,29 @@
 
 
         <!-- COLLECTION STATISTICS -->
-        <section class="bh-stat-section">
+        <section class="bh-stat-section bh-dashboard-stat-section">
 
             <div class="bh-section-heading">
+
                 <div>
-                    <span class="bh-section-index">01 / COLLECTION RECORDS</span>
-                    <h2>Library inventory</h2>
+                    <span class="bh-section-index">
+                        01 / COLLECTION RECORDS
+                    </span>
+
+                    <h2>Library Inventory</h2>
                 </div>
 
                 <span class="bh-section-note">
                     LIVE DATABASE OVERVIEW
                 </span>
+
             </div>
 
 
-            <div class="bh-stat-grid">
+            <div class="bh-stat-grid bh-dashboard-stat-grid">
 
-                <article class="bh-stat featured-stat">
+                <article class="bh-stat bh-dashboard-stat featured-stat">
+
                     <div class="bh-stat-top">
                         <span>01 — TOTAL TITLES</span>
                         <span>↗</span>
@@ -158,10 +169,12 @@
                     <strong id="totalTitles">0</strong>
 
                     <p>Distinct titles in the catalog</p>
+
                 </article>
 
 
-                <article class="bh-stat">
+                <article class="bh-stat bh-dashboard-stat">
+
                     <div class="bh-stat-top">
                         <span>02 — TOTAL COPIES</span>
                         <span>02</span>
@@ -170,10 +183,12 @@
                     <strong id="totalBooks">0</strong>
 
                     <p>Physical book inventory</p>
+
                 </article>
 
 
-                <article class="bh-stat">
+                <article class="bh-stat bh-dashboard-stat">
+
                     <div class="bh-stat-top">
                         <span>03 — AVAILABLE</span>
                         <span>03</span>
@@ -182,10 +197,12 @@
                     <strong id="availableBooks">0</strong>
 
                     <p>Copies ready for borrowing</p>
+
                 </article>
 
 
-                <article class="bh-stat">
+                <article class="bh-stat bh-dashboard-stat">
+
                     <div class="bh-stat-top">
                         <span>04 — ON LOAN</span>
                         <span>04</span>
@@ -194,10 +211,12 @@
                     <strong id="borrowedBooks">0</strong>
 
                     <p>Currently borrowed copies</p>
+
                 </article>
 
 
-                <article class="bh-stat">
+                <article class="bh-stat bh-dashboard-stat">
+
                     <div class="bh-stat-top">
                         <span>05 — MEMBERS</span>
                         <span>05</span>
@@ -206,6 +225,7 @@
                     <strong id="totalBorrowers">0</strong>
 
                     <p>Registered library borrowers</p>
+
                 </article>
 
             </div>
@@ -214,7 +234,7 @@
 
 
         <!-- TRANSACTION LEDGER -->
-        <section class="bh-ledger-section">
+        <section class="bh-ledger-section bh-dashboard-ledger-section">
 
             <div class="bh-ledger-heading">
 
@@ -223,7 +243,7 @@
                         02 / CIRCULATION RECORDS
                     </span>
 
-                    <h2>Transaction ledger</h2>
+                    <h2>Transaction Ledger</h2>
 
                     <p>
                         A chronological record of borrowing
@@ -232,37 +252,39 @@
                 </div>
 
                 <a href="pages/transactions.html" class="bh-view-all">
-                    EXPLORE ALL RECORDS <span>↗</span>
+                    EXPLORE ALL RECORDS ↗
                 </a>
 
             </div>
 
 
-            <div class="bh-table-wrap">
+            <div class="bh-table-wrap bh-dashboard-table-wrap">
 
-                <table class="bh-table">
-    <thead>
-        <tr>
-            <th>BORROWER</th>
-            <th>BOOK TITLE</th>
-            <th>DATE BORROWED</th>
-            <th>DUE DATE</th>
-            <th>STATUS</th>
-        </tr>
-    </thead>
+                <table class="bh-table bh-dashboard-table">
 
-    <tbody id="recentTransactions">
-        <tr>
-            <td colspan="5" class="bh-loading">
-                RETRIEVING ARCHIVE RECORDS...
-            </td>
-        </tr>
-    </tbody>
+                    <thead>
+                        <tr>
+                            <th>BORROWER</th>
+                            <th>BOOK TITLE</th>
+                            <th>DATE BORROWED</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentTransactions">
+                        <tr>
+                            <td colspan="5" class="bh-loading">
+                                RETRIEVING ARCHIVE RECORDS...
+                            </td>
+                        </tr>
+                    </tbody>
+
                 </table>
 
             </div>
 
-            <div class="bh-ledger-footer">
+            <div class="bh-ledger-footer bh-dashboard-ledger-footer">
                 <span>BOOKHAVEN / DIGITAL LEDGER</span>
                 <span>END OF RECENT RECORDS — ↗</span>
             </div>
@@ -271,7 +293,7 @@
 
 
         <!-- BOTTOM BRAND FOOTER -->
-        <footer class="bh-footer">
+        <footer class="bh-footer bh-dashboard-footer">
 
             <div>
                 <strong>BOOKHAVEN.</strong>

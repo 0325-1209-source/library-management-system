@@ -1,6 +1,11 @@
 /* =========================================
    BOOKHAVEN — BOOK MANAGEMENT
-   THE CATALOG BUREAU
+   Institutional Archive × Brutalism
+========================================= */
+
+
+/* =========================================
+   COLOR VARIABLES
 ========================================= */
 
 :root {
@@ -124,7 +129,7 @@
     overflow: hidden;
     background:
         linear-gradient(
-            145deg,
+            135deg,
             rgba(132, 89, 43, 0.94),
             rgba(116, 48, 20, 0.98)
         );
@@ -165,6 +170,7 @@
     align-items: center;
     gap: 5px;
     transform: rotate(-5deg);
+    filter: drop-shadow(12px 14px 8px rgba(68, 45, 28, 0.2));
 }
 
 .bh-stack-book {
@@ -174,7 +180,7 @@
     width: 190px;
     height: 42px;
     border: 1px solid rgba(232, 209, 167, 0.4);
-    box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.16);
+    box-shadow: inset -5px 0 rgba(0, 0, 0, 0.12);
 }
 
 .bh-stack-book span {
@@ -220,16 +226,16 @@
 
 .bh-book-stat {
     position: relative;
-    min-height: 145px;
+    min-height: 150px;
     padding: 20px 22px;
     border: 1px solid var(--bh-line);
     background: rgba(244, 235, 217, 0.94);
 }
 
 .bh-book-stat-featured {
+    border-color: var(--bh-wine);
     background: var(--bh-wine);
     color: var(--bh-cream);
-    border-color: var(--bh-wine);
 }
 
 .bh-stat-index {
@@ -260,6 +266,7 @@
 
 .bh-book-stat strong {
     display: block;
+    margin: 17px 0 7px;
     color: var(--bh-cocoa);
     font-family: Georgia, "Times New Roman", serif;
     font-size: 38px;
@@ -288,6 +295,7 @@
 ========================================= */
 
 .bh-books-section {
+    margin-bottom: 35px;
     padding: 27px;
     border: 1px solid var(--bh-line);
     background: rgba(244, 235, 217, 0.96);
@@ -317,7 +325,7 @@
 }
 
 .bh-section-description {
-    margin: 0;
+    margin: 9px 0 0;
     color: var(--bh-muted);
     font-size: 12px;
     line-height: 1.6;
@@ -331,19 +339,20 @@
 .bh-add-book-btn {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 15px;
     min-height: 43px;
-    padding: 10px 17px;
-    border: 1px solid var(--bh-wine);
-    background: var(--bh-wine);
+    padding: 12px 17px;
+    border: 1px solid var(--bh-cocoa);
+    border-radius: 0;
+    background: var(--bh-cocoa);
     color: var(--bh-cream);
     font-family: "Courier New", monospace;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background 0.2s, color 0.2s;
 }
 
 .bh-add-book-btn span {
@@ -352,8 +361,8 @@
 }
 
 .bh-add-book-btn:hover {
-    background: var(--bh-cocoa);
-    border-color: var(--bh-cocoa);
+    border-color: var(--bh-wine);
+    background: var(--bh-wine);
 }
 
 
@@ -386,16 +395,16 @@
 #searchBooks {
     width: 310px;
     max-width: 100%;
-    min-height: 42px;
-    padding: 11px 13px;
-    border: 1px solid var(--bh-line);
+    min-height: 47px;
+    padding: 12px 13px;
+    border: 1px solid #C9B99D;
     border-radius: 0;
     outline: none;
-    background: rgba(255, 255, 255, 0.55);
+    background: #F9F3E8;
     color: var(--bh-cocoa);
     font-family: Arial, sans-serif;
-    font-size: 12px;
-    transition: border-color 0.2s;
+    font-size: 13px;
+    transition: border-color 0.2s, background 0.2s;
 }
 
 #searchBooks::placeholder {
@@ -403,8 +412,9 @@
 }
 
 #searchBooks:focus {
-    border-color: var(--bh-wine);
-    box-shadow: 0 0 0 2px rgba(116, 48, 20, 0.1);
+    border-color: var(--bh-caramel);
+    background: #FFF9EF;
+    box-shadow: 3px 3px 0 rgba(132, 89, 43, 0.12);
 }
 
 
@@ -425,21 +435,21 @@
 }
 
 .bh-books-table th {
-    padding: 14px 13px;
-    border-bottom: 1px solid var(--bh-line);
-    background: rgba(68, 45, 28, 0.06);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--bh-caramel);
+    background: rgba(157, 145, 103, 0.16);
     color: var(--bh-wine);
     text-align: left;
     font-family: "Courier New", monospace;
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 1px;
 }
 
 .bh-books-table td {
-    padding: 15px 13px;
+    padding: 16px;
     border-bottom: 1px solid rgba(68, 45, 28, 0.13);
-    color: var(--bh-ink);
+    color: var(--bh-cocoa);
     font-size: 12px;
 }
 
@@ -448,15 +458,15 @@
 }
 
 .bh-books-table tbody tr:hover {
-    background: rgba(232, 209, 167, 0.35);
+    background: rgba(232, 209, 167, 0.25);
 }
 
 .bh-books-table .empty-message {
-    padding: 30px 15px;
-    color: var(--bh-muted);
+    padding: 30px;
+    color: #8B7B65;
     text-align: center;
     font-family: "Courier New", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 1px;
 }
 
@@ -476,7 +486,7 @@
     font-weight: 700;
     letter-spacing: 0.4px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background 0.2s, color 0.2s;
 }
 
 .edit-btn {
@@ -609,36 +619,64 @@
 }
 
 #bookForm label {
-    margin-bottom: 7px;
-    color: var(--bh-wine);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+    color: var(--bh-cocoa);
     font-family: "Courier New", monospace;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.8px;
+    letter-spacing: 1px;
 }
 
-#bookForm input {
+#bookForm input,
+#bookForm select {
     width: 100%;
-    min-height: 42px;
+    min-width: 0;
+    min-height: 47px;
     margin-bottom: 17px;
-    padding: 11px 12px;
-    border: 1px solid var(--bh-line);
+    padding: 12px 13px;
+    border: 1px solid #C9B99D;
     border-radius: 0;
     outline: none;
-    background: rgba(255, 255, 255, 0.55);
+    background: #F9F3E8;
     color: var(--bh-cocoa);
     font-family: Arial, sans-serif;
     font-size: 13px;
+    transition: border-color 0.2s, background 0.2s;
 }
 
-#bookForm input:focus {
-    border-color: var(--bh-wine);
-    box-shadow: 0 0 0 2px rgba(116, 48, 20, 0.1);
+#bookForm input:focus,
+#bookForm select:focus {
+    border-color: var(--bh-caramel);
+    background: #FFF9EF;
+    box-shadow: 3px 3px 0 rgba(132, 89, 43, 0.12);
+}
+
+#bookForm input::placeholder {
+    color: #94836D;
 }
 
 #bookForm input[type="hidden"] {
     display: none;
 }
+
+#bookForm input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+#bookForm input[type="number"]::-webkit-inner-spin-button,
+#bookForm input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+
+/* =========================================
+   MODAL BUTTONS
+========================================= */
 
 .modal-actions {
     display: flex;
@@ -649,36 +687,37 @@
 
 .primary-btn,
 .secondary-btn {
-    min-height: 42px;
-    padding: 11px 16px;
+    min-height: 43px;
+    padding: 12px 17px;
     border-radius: 0;
     font-family: "Courier New", monospace;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.7px;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: background 0.2s, color 0.2s;
 }
 
 .primary-btn {
-    border: 1px solid var(--bh-wine);
-    background: var(--bh-wine);
+    border: 1px solid var(--bh-cocoa);
+    background: var(--bh-cocoa);
     color: var(--bh-cream);
 }
 
 .primary-btn:hover {
-    border-color: var(--bh-cocoa);
-    background: var(--bh-cocoa);
+    border-color: var(--bh-wine);
+    background: var(--bh-wine);
 }
 
 .secondary-btn {
-    border: 1px solid var(--bh-line);
+    border: 1px solid var(--bh-caramel);
     background: transparent;
     color: var(--bh-cocoa);
 }
 
 .secondary-btn:hover {
-    background: rgba(68, 45, 28, 0.08);
+    background: var(--bh-cocoa);
+    color: var(--bh-cream);
 }
 
 
@@ -698,6 +737,7 @@
 
 }
 
+
 @media (max-width: 800px) {
 
     .bh-books-hero {
@@ -705,11 +745,11 @@
     }
 
     .bh-books-hero-art {
-        min-height: 220px;
+        min-height: 230px;
     }
 
     .bh-book-summary {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .bh-book-stat-featured {
@@ -722,6 +762,7 @@
     }
 
 }
+
 
 @media (max-width: 650px) {
 
