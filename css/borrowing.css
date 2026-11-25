@@ -1,3 +1,4 @@
+
 /* =========================================
    BOOKHAVEN — BORROWING PAGE
    Institutional Archive × Brutalism
@@ -7,6 +8,7 @@
     position: relative;
     overflow: hidden;
 }
+
 
 /* =========================================
    HERO BOOK ILLUSTRATION
@@ -125,7 +127,7 @@
 ========================================= */
 
 .borrowing-stat-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .borrowing-stat-grid .bh-stat {
@@ -298,23 +300,6 @@
 
 
 /* =========================================
-   QUEUE COUNT
-========================================= */
-
-.bh-queue-count {
-    display: inline-block;
-    padding: 9px 13px;
-    border: 1px solid #9D9167;
-    background: rgba(157, 145, 103, 0.15);
-    color: #442D1C;
-    font-family: monospace;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-
-/* =========================================
    TABLES
 ========================================= */
 
@@ -390,11 +375,6 @@
     color: #F4EBD9;
 }
 
-.borrowing-table .status-queued {
-    background: #9D9167;
-    color: #442D1C;
-}
-
 
 /* =========================================
    ACTIVE BORROWINGS HEADER
@@ -418,7 +398,7 @@
     }
 
     .borrowing-stat-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
 }

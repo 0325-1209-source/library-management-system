@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -84,8 +85,8 @@
                 </h1>
 
                 <p>
-                    Manage book loans, organize borrowing requests,
-                    and keep every library transaction in order.
+                    Register book loans, manage active borrowings,
+                    and maintain accurate records of every library transaction.
                 </p>
 
                 <div class="bh-hero-bottom">
@@ -146,13 +147,6 @@
                     <span class="bh-stat-mark">02</span>
                 </article>
 
-                <article class="bh-stat">
-                    <span class="bh-stat-label">QUEUED REQUESTS</span>
-                    <strong id="queuedRequests">0</strong>
-                    <small>Waiting to be processed</small>
-                    <span class="bh-stat-mark">03</span>
-                </article>
-
             </div>
         </section>
 
@@ -165,7 +159,8 @@
                     <span class="bh-section-index">02 / NEW RECORD</span>
                     <h2>Register a Book Loan</h2>
                     <p class="bh-section-description">
-                        Assign a borrower, select a book, and establish its return date.
+                        Select a registered borrower, assign an available book,
+                        and establish its return date.
                     </p>
                 </div>
 
@@ -223,7 +218,7 @@
                         id="queueBorrowingBtn"
                         class="bh-primary-button"
                     >
-                        ADD TO BORROWING QUEUE
+                        REGISTER BOOK LOAN
                         <span>↗</span>
                     </button>
                 </div>
@@ -233,53 +228,12 @@
         </section>
 
 
-        <!-- BORROWING QUEUE -->
-        <section class="bh-ledger-section borrowing-panel">
-
-            <div class="bh-section-heading">
-                <div>
-                    <span class="bh-section-index">03 / PROCESSING</span>
-                    <h2>Borrowing Request Queue</h2>
-                    <p class="bh-section-description">
-                        Requests are arranged according to their order of submission.
-                    </p>
-                </div>
-
-                <span class="bh-queue-count" id="queueCount">0 requests</span>
-            </div>
-
-
-            <div class="bh-table-wrap">
-                <table class="bh-table borrowing-table">
-                    <thead>
-                        <tr>
-                            <th>POSITION</th>
-                            <th>BORROWER</th>
-                            <th>BOOK TITLE</th>
-                            <th>DUE DATE</th>
-                            <th>STATUS</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="queueTable">
-                        <tr>
-                            <td colspan="5" class="bh-loading">
-                                NO PENDING REQUESTS.
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        </section>
-
-
         <!-- ACTIVE BORROWINGS -->
         <section class="bh-ledger-section borrowing-panel">
 
             <div class="bh-section-heading borrowing-active-heading">
                 <div>
-                    <span class="bh-section-index">04 / CURRENT RECORDS</span>
+                    <span class="bh-section-index">03 / CURRENT RECORDS</span>
                     <h2>Active Borrowings</h2>
                     <p class="bh-section-description">
                         Books currently checked out and awaiting return.

@@ -1,6 +1,313 @@
 
 /* ========================================
+   NOTIFICATION SYSTEM
+======================================== */
+
+function createNotificationSystem() {
+    if (document.getElementById("bhNotificationStyles")) return;
+
+    const styles = document.createElement("style");
+    styles.id = "bhNotificationStyles";
+
+    styles.textContent = `
+        .bh-notification-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(35, 25, 18, 0.58);
+            backdrop-filter: blur(3px);
+        }
+
+        .bh-notification-modal {
+            width: 100%;
+            max-width: 420px;
+            background: #F4EBD9;
+            border: 1px solid rgba(68, 45, 28, 0.3);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.25);
+            animation: bhNotificationAppear 0.2s ease-out;
+        }
+
+        .bh-notification-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 18px 18px 22px;
+            background: #442D1C;
+            color: #F4EBD9;
+        }
+
+        .bh-notification-indicator {
+            width: 9px;
+            height: 9px;
+            flex-shrink: 0;
+            background: #E8D1A7;
+        }
+
+        .bh-notification-modal.success .bh-notification-indicator {
+            background: #9DAD75;
+        }
+
+        .bh-notification-modal.error .bh-notification-indicator {
+            background: #C66B5C;
+        }
+
+        .bh-notification-modal.warning .bh-notification-indicator {
+            background: #D6A64F;
+        }
+
+        .bh-notification-title {
+            flex: 1;
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .bh-notification-close {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: #F4EBD9;
+            font-family: Arial, sans-serif;
+            font-size: 25px;
+            font-weight: 300;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .bh-notification-close:hover {
+            background: rgba(244, 235, 217, 0.15);
+            color: #E8D1A7;
+        }
+
+        .bh-notification-body {
+            padding: 24px 22px;
+            color: #442D1C;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .bh-notification-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 0 22px 22px;
+        }
+
+        .bh-notification-button {
+            min-height: 40px;
+            padding: 0 18px;
+            border: 1px solid #442D1C;
+            background: transparent;
+            color: #442D1C;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .bh-notification-button:hover {
+            background: #E8D1A7;
+        }
+
+        .bh-notification-button.primary {
+            border-color: #743014;
+            background: #743014;
+            color: #F4EBD9;
+        }
+
+        .bh-notification-button.primary:hover {
+            background: #442D1C;
+        }
+
+        @keyframes bhNotificationAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .bh-notification-modal {
+                max-width: 100%;
+            }
+
+            .bh-notification-actions {
+                flex-direction: column-reverse;
+            }
+
+            .bh-notification-button {
+                width: 100%;
+            }
+        }
+    `;
+
+    document.head.appendChild(styles);
+}
+
+let notificationResolve = null;
+
+function closeNotification(result = false) {
+    const overlay = document.getElementById("bhNotificationOverlay");
+
+    if (overlay) {
+        overlay.remove();
+    }
+
+    if (notificationResolve) {
+        const resolve = notificationResolve;
+        notificationResolve = null;
+        resolve(result);
+    }
+}
+
+function createNotificationHeader(titleText) {
+    const header = document.createElement("div");
+    header.className = "bh-notification-header";
+
+    const indicator = document.createElement("span");
+    indicator.className = "bh-notification-indicator";
+
+    const title = document.createElement("h3");
+    title.className = "bh-notification-title";
+    title.textContent = titleText;
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "bh-notification-close";
+    closeButton.innerHTML = "&times;";
+    closeButton.setAttribute("aria-label", "Close notification");
+
+    closeButton.addEventListener("click", () => {
+        closeNotification(false);
+    });
+
+    header.append(indicator, title, closeButton);
+
+    return header;
+}
+
+function showMessage(message, type = "info") {
+    createNotificationSystem();
+    closeNotification();
+
+    const titles = {
+        success: "SUCCESS",
+        error: "ERROR",
+        warning: "ATTENTION",
+        info: "NOTICE"
+    };
+
+    const overlay = document.createElement("div");
+    overlay.id = "bhNotificationOverlay";
+    overlay.className = "bh-notification-overlay";
+
+    const modal = document.createElement("div");
+    modal.className = `bh-notification-modal ${type}`;
+
+    const header = createNotificationHeader(
+        titles[type] || titles.info
+    );
+
+    const body = document.createElement("div");
+    body.className = "bh-notification-body";
+    body.textContent = message;
+
+    modal.append(header, body);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+}
+
+function showSuccess(message) {
+    showMessage(message, "success");
+}
+
+function showError(message) {
+    showMessage(message, "error");
+}
+
+function showConfirmation(message, options = {}) {
+    createNotificationSystem();
+    closeNotification();
+
+    const {
+        title = "CONFIRM ACTION",
+        confirmText = "CONFIRM",
+        cancelText = "CANCEL"
+    } = options;
+
+    return new Promise(resolve => {
+        notificationResolve = resolve;
+
+        const overlay = document.createElement("div");
+        overlay.id = "bhNotificationOverlay";
+        overlay.className = "bh-notification-overlay";
+
+        const modal = document.createElement("div");
+        modal.className = "bh-notification-modal warning";
+
+        const header = createNotificationHeader(title);
+
+        const body = document.createElement("div");
+        body.className = "bh-notification-body";
+        body.textContent = message;
+
+        const actions = document.createElement("div");
+        actions.className = "bh-notification-actions";
+
+        const cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.className = "bh-notification-button";
+        cancelButton.textContent = cancelText;
+        cancelButton.addEventListener("click", () => {
+            closeNotification(false);
+        });
+
+        const confirmButton = document.createElement("button");
+        confirmButton.type = "button";
+        confirmButton.className = "bh-notification-button primary";
+        confirmButton.textContent = confirmText;
+        confirmButton.addEventListener("click", () => {
+            closeNotification(true);
+        });
+
+        actions.append(cancelButton, confirmButton);
+        modal.append(header, body, actions);
+        overlay.appendChild(modal);
+        document.body.appendChild(overlay);
+
+        overlay.addEventListener("click", event => {
+            if (event.target === overlay) {
+                closeNotification(false);
+            }
+        });
+    });
+}
+
+
+/* ========================================
    BORROWING QUEUE - FIFO
+   Internal processing queue for direct
+   librarian borrowing submissions.
 ======================================== */
 
 class BorrowingQueue {
@@ -113,10 +420,6 @@ function formatDate(value) {
     });
 }
 
-function showError(message) {
-    alert(message);
-}
-
 
 /* ========================================
    INITIALIZATION
@@ -125,6 +428,8 @@ function showError(message) {
 document.addEventListener("DOMContentLoaded", initializeBorrowingPage);
 
 async function initializeBorrowingPage() {
+    createNotificationSystem();
+
     try {
         const session = await checkAuth();
 
@@ -136,28 +441,40 @@ async function initializeBorrowingPage() {
             logoutButton.addEventListener("click", logout);
         }
 
-        document.getElementById("currentDate").textContent =
-            new Date().toLocaleDateString("en-US", {
-                weekday: "long",
-                year: "numeric",
-                month: "long",
-                day: "numeric"
-            });
+        const currentDateElement = document.getElementById("currentDate");
+
+        if (currentDateElement) {
+            currentDateElement.textContent =
+                new Date().toLocaleDateString("en-US", {
+                    weekday: "long",
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                });
+        }
 
         const dueDateInput = document.getElementById("dueDate");
-        dueDateInput.min = getLocalDateString();
 
-        document.getElementById("borrowingForm")
-            .addEventListener("submit", handleBorrowingSubmit);
+        if (dueDateInput) {
+            dueDateInput.min = getLocalDateString();
+        }
 
-        document.getElementById("undoBorrowingBtn")
-            .addEventListener("click", undoLastBorrowing);
+        const borrowingForm = document.getElementById("borrowingForm");
+
+        if (borrowingForm) {
+            borrowingForm.addEventListener("submit", handleBorrowingSubmit);
+        }
+
+        const undoButton = document.getElementById("undoBorrowingBtn");
+
+        if (undoButton) {
+            undoButton.addEventListener("click", undoLastBorrowing);
+        }
 
         await loadBorrowers();
         await loadBooks();
         await loadActiveBorrowings();
 
-        renderQueue();
         updateStatistics();
 
     } catch (error) {
@@ -185,6 +502,8 @@ async function loadBorrowers() {
     borrowers = data || [];
 
     const select = document.getElementById("borrowerSelect");
+
+    if (!select) return;
 
     select.innerHTML = '<option value="">Select a borrower</option>';
 
@@ -218,6 +537,8 @@ async function loadBooks() {
     books = data || [];
 
     const select = document.getElementById("bookSelect");
+
+    if (!select) return;
 
     select.innerHTML = '<option value="">Select an available book</option>';
 
@@ -276,60 +597,19 @@ function handleBorrowingSubmit(event) {
     });
 
     document.getElementById("borrowingForm").reset();
-    document.getElementById("dueDate").min = getLocalDateString();
 
-    renderQueue();
-    updateStatistics();
+    const dueDateInput = document.getElementById("dueDate");
+
+    if (dueDateInput) {
+        dueDateInput.min = getLocalDateString();
+    }
 
     processBorrowingQueue();
 }
 
 
 /* ========================================
-   RENDER BORROWING QUEUE
-======================================== */
-
-function renderQueue() {
-    const table = document.getElementById("queueTable");
-    const requests = borrowingQueue.getAll();
-
-    document.getElementById("queueCount").textContent =
-        `${requests.length} ${requests.length === 1 ? "request" : "requests"}`;
-
-    table.innerHTML = "";
-
-    if (requests.length === 0) {
-        table.innerHTML = `
-            <tr>
-                <td colspan="5" class="empty-message">
-                    No pending requests.
-                </td>
-            </tr>
-        `;
-
-        return;
-    }
-
-    requests.forEach((request, index) => {
-        const row = document.createElement("tr");
-
-        row.innerHTML = `
-            <td>${index + 1}</td>
-            <td>${escapeHTML(request.borrowerName)}</td>
-            <td>${escapeHTML(request.bookTitle)}</td>
-            <td>${formatDate(request.dueDate)}</td>
-            <td>
-                <span class="status-badge status-queued">Queued</span>
-            </td>
-        `;
-
-        table.appendChild(row);
-    });
-}
-
-
-/* ========================================
-   PROCESS QUEUE - FIFO
+   PROCESS BORROWING QUEUE - FIFO
 ======================================== */
 
 async function processBorrowingQueue() {
@@ -337,35 +617,50 @@ async function processBorrowingQueue() {
 
     isProcessingQueue = true;
 
-    const submitButton = document.getElementById("queueBorrowingBtn");
-    submitButton.disabled = true;
+    const submitButton =
+        document.getElementById("queueBorrowingBtn") ||
+        document.getElementById("registerBorrowingBtn");
+
+    if (submitButton) {
+        submitButton.disabled = true;
+    }
 
     try {
         while (!borrowingQueue.isEmpty()) {
             const request = borrowingQueue.dequeue();
 
-            renderQueue();
-            updateStatistics();
-
             try {
                 await processBorrowingRequest(request);
+
+                showSuccess(
+                    `The book "${request.bookTitle}" has been successfully borrowed by ${request.borrowerName}.`
+                );
+
             } catch (error) {
                 console.error("Borrowing request failed:", error);
 
                 showError(
-                    `Unable to process the borrowing request for "${request.bookTitle}". ${error.message}`
+                    `Unable to process the borrowing for "${request.bookTitle}". ${error.message}`
                 );
             }
         }
+
     } finally {
         isProcessingQueue = false;
-        submitButton.disabled = false;
 
-        await loadBooks();
-        await loadActiveBorrowings();
+        if (submitButton) {
+            submitButton.disabled = false;
+        }
 
-        renderQueue();
-        updateStatistics();
+        try {
+            await loadBooks();
+            await loadActiveBorrowings();
+            updateStatistics();
+
+        } catch (error) {
+            console.error("Unable to refresh borrowing data:", error);
+            showError("The borrowing record was processed, but the page could not refresh its data.");
+        }
     }
 }
 
@@ -475,6 +770,8 @@ async function loadActiveBorrowings() {
 function renderActiveBorrowings() {
     const table = document.getElementById("activeBorrowingsTable");
 
+    if (!table) return;
+
     table.innerHTML = "";
 
     if (activeTransactions.length === 0) {
@@ -532,17 +829,21 @@ function updateStatistics() {
         transaction => transaction.due_date < today
     ).length;
 
-    document.getElementById("activeBorrowings").textContent =
-        activeTransactions.length;
+    const activeElement = document.getElementById("activeBorrowings");
+    const overdueElement = document.getElementById("overdueBorrowings");
+    const undoButton = document.getElementById("undoBorrowingBtn");
 
-    document.getElementById("overdueBorrowings").textContent =
-        overdueCount;
+    if (activeElement) {
+        activeElement.textContent = activeTransactions.length;
+    }
 
-    document.getElementById("queuedRequests").textContent =
-        borrowingQueue.size;
+    if (overdueElement) {
+        overdueElement.textContent = overdueCount;
+    }
 
-    document.getElementById("undoBorrowingBtn").disabled =
-        borrowingHistory.isEmpty();
+    if (undoButton) {
+        undoButton.disabled = borrowingHistory.isEmpty();
+    }
 }
 
 
@@ -556,14 +857,22 @@ async function undoLastBorrowing() {
         return;
     }
 
-    const confirmed = confirm(
-        "Are you sure you want to undo the most recent borrowing?"
+    const confirmed = await showConfirmation(
+        "Are you sure you want to undo the most recent borrowing?",
+        {
+            title: "UNDO BORROWING",
+            confirmText: "UNDO",
+            cancelText: "CANCEL"
+        }
     );
 
     if (!confirmed) return;
 
     const undoButton = document.getElementById("undoBorrowingBtn");
-    undoButton.disabled = true;
+
+    if (undoButton) {
+        undoButton.disabled = true;
+    }
 
     const action = borrowingHistory.pop();
 
@@ -630,7 +939,7 @@ async function undoLastBorrowing() {
         await loadBooks();
         await loadActiveBorrowings();
 
-        showError("The most recent borrowing has been undone.");
+        showSuccess("The most recent borrowing has been successfully undone.");
 
     } catch (error) {
         console.error("Undo borrowing failed:", error);
