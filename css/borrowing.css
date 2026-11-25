@@ -1,243 +1,468 @@
+/* =========================================
+   BOOKHAVEN — BORROWING PAGE
+   Institutional Archive × Brutalism
+========================================= */
 
-/* ========================================
-   BORROWING PAGE
-======================================== */
+.borrowing-hero {
+    position: relative;
+    overflow: hidden;
+}
 
-/* STATISTICS */
+/* =========================================
+   HERO BOOK ILLUSTRATION
+========================================= */
 
-.borrowing-stats {
-    margin-bottom: 30px;
+.borrowing-hero-art {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    min-height: 280px;
+    padding: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(132, 89, 43, 0.15),
+            rgba(68, 45, 28, 0.1)
+        );
+}
+
+.borrowing-art-label,
+.borrowing-art-caption {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #442D1C;
+}
+
+.borrowing-book-illustration {
+    display: flex;
+    align-items: stretch;
+    transform: rotate(-5deg);
+    filter: drop-shadow(12px 14px 8px rgba(68, 45, 28, 0.2));
+}
+
+.borrowing-book-spine {
+    width: 145px;
+    height: 185px;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    background: #743014;
+    border-left: 8px solid #442D1C;
+    color: #E8D1A7;
+    box-shadow: inset -5px 0 rgba(0, 0, 0, 0.12);
+}
+
+.borrowing-book-spine span {
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.borrowing-book-spine strong {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.borrowing-book-spine small {
+    margin-top: 12px;
+    font-family: monospace;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.borrowing-book-pages {
+    width: 18px;
+    background: repeating-linear-gradient(
+        90deg,
+        #E8D1A7 0,
+        #E8D1A7 2px,
+        #D4B98C 2px,
+        #D4B98C 4px
+    );
+    border-right: 4px solid #84592B;
 }
 
 
-/* ========================================
-   BORROWING SECTIONS
-======================================== */
+/* =========================================
+   SECTION HEADINGS
+========================================= */
 
-.borrowing-section {
-    margin-bottom: 25px;
+.borrowing-stat-section {
+    margin-bottom: 40px;
 }
 
-.borrowing-section:last-child {
+.borrowing-panel {
+    margin-bottom: 35px;
+}
+
+.borrowing-panel .bh-section-heading {
+    align-items: flex-start;
+}
+
+.bh-section-description {
+    margin: 9px 0 0;
+    color: #76634D;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.borrowing-panel .bh-section-heading h2 {
     margin-bottom: 0;
 }
 
 
-/* ========================================
-   BORROWING FORM
-======================================== */
+/* =========================================
+   STATISTICS
+========================================= */
 
-.form-grid {
-    display: grid;
+.borrowing-stat-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
 }
 
-.form-group {
+.borrowing-stat-grid .bh-stat {
+    min-height: 150px;
+    position: relative;
+}
+
+.borrowing-stat-grid .bh-stat strong {
+    display: block;
+    margin: 17px 0 7px;
+}
+
+.borrowing-stat-grid .bh-stat small {
+    color: #76634D;
+    font-size: 11px;
+}
+
+.borrowing-stat-grid .bh-stat-mark {
+    position: absolute;
+    right: 18px;
+    bottom: 15px;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: rgba(68, 45, 28, 0.16);
+}
+
+
+/* =========================================
+   BORROWING FORM
+========================================= */
+
+.borrowing-form {
+    padding: 25px 0 0;
+}
+
+.borrowing-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.borrowing-field {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-.form-group label {
-    font-size: 13px;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 8px;
+.borrowing-field label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 11px;
+    color: #442D1C;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-.form-group input,
-.form-group select {
+.borrowing-field label span {
+    color: #9D9167;
+}
+
+.borrowing-field input,
+.borrowing-field select {
     width: 100%;
     min-width: 0;
-    padding: 11px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    background: white;
-    color: #1e293b;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
+    min-height: 47px;
+    padding: 12px 13px;
+    border: 1px solid #C9B99D;
+    border-radius: 0;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
-}
-
-.form-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 22px;
-}
-
-
-/* ========================================
-   BUTTONS
-======================================== */
-
-.primary-btn {
-    padding: 11px 17px;
-    border: none;
-    border-radius: 8px;
-    background: #5b21b6;
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s, opacity 0.2s;
-}
-
-.primary-btn:hover:not(:disabled) {
-    background: #4c1d95;
-}
-
-.primary-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-.secondary-btn {
-    padding: 10px 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: white;
-    color: #475569;
+    background: #F9F3E8;
+    color: #442D1C;
     font-family: Arial, sans-serif;
     font-size: 13px;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.borrowing-field input:focus,
+.borrowing-field select:focus {
+    border-color: #84592B;
+    background: #FFF9EF;
+    box-shadow: 3px 3px 0 rgba(132, 89, 43, 0.12);
+}
+
+.borrowing-field small {
+    margin-top: 9px;
+    color: #8B7B65;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.borrowing-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(68, 45, 28, 0.18);
+}
+
+.borrowing-form-footer > span {
+    color: #8B7B65;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.bh-primary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 14px 19px;
+    border: 1px solid #442D1C;
+    border-radius: 0;
+    background: #442D1C;
+    color: #F4EBD9;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, color 0.2s;
 }
 
-.secondary-btn:hover:not(:disabled) {
-    background: #f1f5f9;
+.bh-primary-button:hover:not(:disabled) {
+    background: #743014;
 }
 
-.secondary-btn:disabled {
+.bh-primary-button span {
+    font-size: 16px;
+}
+
+.bh-primary-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
+.bh-secondary-button {
+    padding: 11px 14px;
+    border: 1px solid #84592B;
+    border-radius: 0;
+    background: transparent;
+    color: #442D1C;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
 
-/* ========================================
-   QUEUE
-======================================== */
+.bh-secondary-button:hover:not(:disabled) {
+    background: #442D1C;
+    color: #F4EBD9;
+}
 
-.queue-count {
+.bh-secondary-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   QUEUE COUNT
+========================================= */
+
+.bh-queue-count {
     display: inline-block;
-    padding: 7px 11px;
-    border-radius: 20px;
-    background: #ede9fe;
-    color: #5b21b6;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 9px 13px;
+    border: 1px solid #9D9167;
+    background: rgba(157, 145, 103, 0.15);
+    color: #442D1C;
+    font-family: monospace;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 
-/* ========================================
+/* =========================================
    TABLES
-======================================== */
+========================================= */
 
-.borrowing-section .table-responsive {
-    width: 100%;
-    overflow-x: auto;
-}
-
-.borrowing-section table {
+.borrowing-table {
     width: 100%;
     border-collapse: collapse;
     white-space: nowrap;
 }
 
-.borrowing-section th,
-.borrowing-section td {
+.bh-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.borrowing-table th {
+    padding: 14px 16px;
+    border-bottom: 1px solid #84592B;
+    background: rgba(157, 145, 103, 0.16);
+    color: #743014;
     text-align: left;
-    padding: 14px;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 13px;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-.borrowing-section th {
-    background: #f8fafc;
-    color: #64748b;
+.borrowing-table td {
+    padding: 16px;
+    border-bottom: 1px solid rgba(68, 45, 28, 0.13);
+    color: #442D1C;
+    font-size: 12px;
 }
 
-.borrowing-section td {
-    color: #334155;
+.borrowing-table tbody tr {
+    transition: background 0.2s;
 }
 
-.borrowing-section tbody tr:hover {
-    background: #f8fafc;
+.borrowing-table tbody tr:hover {
+    background: rgba(232, 209, 167, 0.25);
 }
 
-.borrowing-section .empty-message {
+.borrowing-table .bh-loading {
+    padding: 30px;
+    color: #8B7B65;
     text-align: center;
-    padding: 25px;
-    color: #64748b;
-}
-
-
-/* ========================================
-   STATUS BADGES
-======================================== */
-
-.borrowing-section .status-badge {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
+    font-family: monospace;
     font-size: 11px;
-    font-weight: 600;
-}
-
-.borrowing-section .status-borrowed {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-.borrowing-section .status-overdue {
-    background: #fee2e2;
-    color: #b91c1c;
-}
-
-.borrowing-section .status-queued {
-    background: #ede9fe;
-    color: #5b21b6;
+    letter-spacing: 1px;
 }
 
 
-/* ========================================
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.borrowing-table .status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 0;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.borrowing-table .status-borrowed {
+    background: #E8D1A7;
+    color: #743014;
+}
+
+.borrowing-table .status-overdue {
+    background: #743014;
+    color: #F4EBD9;
+}
+
+.borrowing-table .status-queued {
+    background: #9D9167;
+    color: #442D1C;
+}
+
+
+/* =========================================
+   ACTIVE BORROWINGS HEADER
+========================================= */
+
+.borrowing-active-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* =========================================
    RESPONSIVE DESIGN
-======================================== */
+========================================= */
 
 @media (max-width: 1000px) {
-    .form-grid {
+
+    .borrowing-form-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .borrowing-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
 }
 
 @media (max-width: 700px) {
-    .form-grid {
+
+    .borrowing-hero-art {
+        min-height: 230px;
+    }
+
+    .borrowing-form-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .borrowing-stat-grid {
         grid-template-columns: 1fr;
     }
 
-    .borrowing-section .section-header {
+    .borrowing-form-footer {
+        align-items: stretch;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
     }
 
-    .borrowing-section {
-        padding: 18px;
-    }
-
-    .form-actions {
-        justify-content: stretch;
-    }
-
-    .form-actions button {
+    .borrowing-form-footer .bh-primary-button {
         width: 100%;
     }
+
+    .borrowing-active-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .borrowing-active-heading .bh-secondary-button {
+        width: 100%;
+    }
+
+    .borrowing-panel {
+        margin-bottom: 28px;
+    }
+
+    .borrowing-table th,
+    .borrowing-table td {
+        padding: 12px;
+    }
+
 }

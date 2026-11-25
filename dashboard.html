@@ -4,117 +4,288 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Library Management System</title>
+
+    <title>Dashboard | BOOKHAVEN</title>
+
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/dashboard.css">
 </head>
-<body>
 
-<div class="dashboard-layout">
+<body class="bookhaven-body">
 
-    <aside class="sidebar">
-        <div class="sidebar-brand">
-            <h2>Library System</h2>
-        </div>
+<div class="bh-layout">
 
-        <p class="nav-heading">MAIN MENU</p>
+    <!-- TOP NAVIGATION -->
+    <header class="bh-header">
 
-        <nav class="sidebar-nav">
-            <a href="dashboard.html" class="nav-item active">Dashboard</a>
-            <a href="pages/books.html" class="nav-item">Books</a>
-            <a href="pages/borrowers.html" class="nav-item">Borrowers</a>
-            <a href="pages/borrowing.html" class="nav-item">Borrowing</a>
-            <a href="pages/returns.html" class="nav-item">Returns</a>
-            <a href="pages/transactions.html" class="nav-item">Transactions</a>
+        <a href="dashboard.html" class="bh-brand">
+            <span class="bh-brand-symbol">B.</span>
+            <span class="bh-brand-name">
+                BOOKHAVEN
+                <small>LIBRARY MANAGEMENT SYSTEM</small>
+            </span>
+        </a>
+
+        <nav class="bh-navigation">
+            <a href="dashboard.html" class="bh-nav-link active">
+                <span>01</span> Overview
+            </a>
+
+            <a href="pages/books.html" class="bh-nav-link">
+                <span>02</span> Books
+            </a>
+
+            <a href="pages/borrowers.html" class="bh-nav-link">
+                <span>03</span> Borrowers
+            </a>
+
+            <a href="pages/borrowing.html" class="bh-nav-link">
+                <span>04</span> Borrowing
+            </a>
+
+            <a href="pages/returns.html" class="bh-nav-link">
+                <span>05</span> Returns
+            </a>
+
+            <a href="pages/transactions.html" class="bh-nav-link">
+                <span>06</span> Transactions
+            </a>
         </nav>
 
-        <div class="sidebar-bottom">
-            <button id="logoutBtn" class="logout-btn">Sign Out</button>
-        </div>
-    </aside>
+        <button id="logoutBtn" class="bh-logout">
+            SIGN OUT <span>↗</span>
+        </button>
 
-    <main class="main-content">
+    </header>
 
-        <header class="topbar">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Library Management System Overview</p>
-            </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="bh-main">
+
+        <!-- PAGE IDENTIFICATION -->
+        <div class="bh-page-meta">
+            <span>BOOKHAVEN / ADMINISTRATION</span>
             <span id="currentDate"></span>
-        </header>
+        </div>
 
-        <section class="dashboard-content">
 
-            <div class="welcome-section">
-                <h2>Welcome, Administrator</h2>
-                <p>Here's an overview of your library's current records.</p>
-            </div>
+        <!-- EDITORIAL HERO -->
+        <section class="bh-hero">
 
-            <div class="stats-grid">
+            <div class="bh-hero-copy">
+                <h1>
+                    The art of<br>
+                    keeping <em>knowledge.</em>
+                </h1>
 
-                <div class="stat-card">
-                    <span>Total Book Titles</span>
-                    <strong id="totalTitles">0</strong>
-                </div>
+                <p>
+                    Welcome back! Your library's
+                    collections, circulation records, and member
+                    activities are gathered here.
+                </p>
 
-                <div class="stat-card">
-                    <span>Total Book Copies</span>
-                    <strong id="totalBooks">0</strong>
-                </div>
-
-                <div class="stat-card">
-                    <span>Available Copies</span>
-                    <strong id="availableBooks">0</strong>
-                </div>
-
-                <div class="stat-card">
-                    <span>Borrowed Books</span>
-                    <strong id="borrowedBooks">0</strong>
-                </div>
-
-                <div class="stat-card">
-                    <span>Registered Borrowers</span>
-                    <strong id="totalBorrowers">0</strong>
+                <div class="bh-hero-bottom">
+                    <span>YOUR LIBRARY AT A GLANCE</span>
+                    <span>EST. 2026 / INDEX 001</span>
                 </div>
 
             </div>
 
-            <section class="dashboard-section">
 
-                <div class="section-header">
-                    <div>
-                        <h2>Recent Transactions</h2>
-                        <p>Latest borrowing and return activities.</p>
+            <!-- DECORATIVE ARCHIVE PANEL -->
+            <div class="bh-hero-art">
+
+                <div class="bh-art-top">
+                    <span>THE ARCHIVE</span>
+                    <span>FIG. 001</span>
+                </div>
+
+                <div class="bh-book-stack">
+
+                    <div class="bh-book book-one">
+                        <span>01</span>
+                        <strong>THE<br>COLLECTION</strong>
+                        <small>BOOKHAVEN EDITION</small>
                     </div>
-                    <a href="pages/transactions.html">View All</a>
+
+                    <div class="bh-book book-two">
+                        <span>02</span>
+                        <strong>THE<br>KNOWLEDGE</strong>
+                        <small>REFERENCE SERIES</small>
+                    </div>
+
+                    <div class="bh-book book-three">
+                        <span>03</span>
+                        <strong>THE<br>ARCHIVE</strong>
+                        <small>VOLUME III</small>
+                    </div>
+
                 </div>
 
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Borrower</th>
-                                <th>Book</th>
-                                <th>Borrow Date</th>
-                                <th>Due Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="recentTransactions">
-                            <tr>
-                                <td colspan="5">Loading transactions...</td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="bh-art-bottom">
+                    <span>A COLLECTION OF STORIES</span>
+                    <span>↗</span>
                 </div>
 
-            </section>
+            </div>
 
         </section>
 
+
+        <!-- COLLECTION STATISTICS -->
+        <section class="bh-stat-section">
+
+            <div class="bh-section-heading">
+                <div>
+                    <span class="bh-section-index">01 / COLLECTION RECORDS</span>
+                    <h2>Library inventory</h2>
+                </div>
+
+                <span class="bh-section-note">
+                    LIVE DATABASE OVERVIEW
+                </span>
+            </div>
+
+
+            <div class="bh-stat-grid">
+
+                <article class="bh-stat featured-stat">
+                    <div class="bh-stat-top">
+                        <span>01 — TOTAL TITLES</span>
+                        <span>↗</span>
+                    </div>
+
+                    <strong id="totalTitles">0</strong>
+
+                    <p>Distinct titles in the catalog</p>
+                </article>
+
+
+                <article class="bh-stat">
+                    <div class="bh-stat-top">
+                        <span>02 — TOTAL COPIES</span>
+                        <span>02</span>
+                    </div>
+
+                    <strong id="totalBooks">0</strong>
+
+                    <p>Physical book inventory</p>
+                </article>
+
+
+                <article class="bh-stat">
+                    <div class="bh-stat-top">
+                        <span>03 — AVAILABLE</span>
+                        <span>03</span>
+                    </div>
+
+                    <strong id="availableBooks">0</strong>
+
+                    <p>Copies ready for borrowing</p>
+                </article>
+
+
+                <article class="bh-stat">
+                    <div class="bh-stat-top">
+                        <span>04 — ON LOAN</span>
+                        <span>04</span>
+                    </div>
+
+                    <strong id="borrowedBooks">0</strong>
+
+                    <p>Currently borrowed copies</p>
+                </article>
+
+
+                <article class="bh-stat">
+                    <div class="bh-stat-top">
+                        <span>05 — MEMBERS</span>
+                        <span>05</span>
+                    </div>
+
+                    <strong id="totalBorrowers">0</strong>
+
+                    <p>Registered library borrowers</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTION LEDGER -->
+        <section class="bh-ledger-section">
+
+            <div class="bh-ledger-heading">
+
+                <div>
+                    <span class="bh-section-index">
+                        02 / CIRCULATION RECORDS
+                    </span>
+
+                    <h2>Transaction ledger</h2>
+
+                    <p>
+                        A chronological record of borrowing
+                        and returning activities.
+                    </p>
+                </div>
+
+                <a href="pages/transactions.html" class="bh-view-all">
+                    EXPLORE ALL RECORDS <span>↗</span>
+                </a>
+
+            </div>
+
+
+            <div class="bh-table-wrap">
+
+                <table class="bh-table">
+    <thead>
+        <tr>
+            <th>BORROWER</th>
+            <th>BOOK TITLE</th>
+            <th>DATE BORROWED</th>
+            <th>DUE DATE</th>
+            <th>STATUS</th>
+        </tr>
+    </thead>
+
+    <tbody id="recentTransactions">
+        <tr>
+            <td colspan="5" class="bh-loading">
+                RETRIEVING ARCHIVE RECORDS...
+            </td>
+        </tr>
+    </tbody>
+                </table>
+
+            </div>
+
+            <div class="bh-ledger-footer">
+                <span>BOOKHAVEN / DIGITAL LEDGER</span>
+                <span>END OF RECENT RECORDS — ↗</span>
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM BRAND FOOTER -->
+        <footer class="bh-footer">
+
+            <div>
+                <strong>BOOKHAVEN.</strong>
+                <span>A PLACE WHERE KNOWLEDGE BELONGS.</span>
+            </div>
+
+            <span>© 2026 BOOKHAVEN LIBRARY SYSTEM</span>
+
+        </footer>
+
     </main>
+
 </div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>

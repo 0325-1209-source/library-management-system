@@ -1,136 +1,239 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Books | Library Management System</title>
+    <title>Books | BOOKHAVEN — The Catalog Bureau</title>
 
-    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/books.css">
 </head>
-<body>
 
-<div class="dashboard-layout">
+<body class="bookhaven-body">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+<div class="bh-layout">
 
-        <div class="sidebar-brand">
-            <h2>Library System</h2>
-        </div>
+    <!-- HEADER / NAVIGATION -->
+    <header class="bh-header">
 
-        <p class="nav-heading">MAIN MENU</p>
+        <a href="../dashboard.html" class="bh-brand">
+            <span class="bh-brand-symbol">B.</span>
+            <span class="bh-brand-name">BOOKHAVEN</span>
+        </a>
 
-        <nav class="sidebar-nav">
-            <a href="../dashboard.html" class="nav-item">Dashboard</a>
-            <a href="books.html" class="nav-item active">Books</a>
-            <a href="borrowers.html" class="nav-item">Borrowers</a>
-            <a href="borrowing.html" class="nav-item">Borrowing</a>
-            <a href="returns.html" class="nav-item">Returns</a>
-            <a href="transactions.html" class="nav-item">Transactions</a>
+        <nav class="bh-navigation">
+            <a href="dashboard.html" class="bh-nav-link">
+                <span>01</span> DASHBOARD
+            </a>
+
+            <a href="pages/books.html" class="bh-nav-link active">
+                <span>02</span> BOOKS
+            </a>
+
+            <a href="borrowers.html" class="bh-nav-link">
+                <span>03</span> BORROWERS
+            </a>
+
+            <a href="borrowing.html" class="bh-nav-link">
+                <span>04</span> BORROWING
+            </a>
+
+            <a href="returns.html" class="bh-nav-link">
+                <span>05</span> RETURNS
+            </a>
+
+            <a href="transactions.html" class="bh-nav-link">
+                <span>06</span> TRANSACTIONS
+            </a>
         </nav>
 
-        <div class="sidebar-bottom">
-            <button id="logoutBtn" class="logout-btn">Sign Out</button>
-        </div>
+        <button id="logoutBtn" class="bh-logout">
+            SIGN OUT ↗
+        </button>
 
-    </aside>
+    </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
 
-        <!-- Topbar -->
-        <header class="topbar">
+    <!-- MAIN CONTENT -->
+    <main class="bh-main bh-books-main">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="bh-page-meta">
             <div>
-                <h1>Book Management</h1>
-                <p>Manage the library's book collection.</p>
+                <p class="bh-eyebrow">THE CATALOG BUREAU / COLLECTIONS</p>
+                <p class="bh-breadcrumb">BOOKHAVEN / BOOK MANAGEMENT</p>
             </div>
 
-            <button id="addBookBtn" class="primary-btn">
-                + Add Book
-            </button>
-        </header>
+            <p class="bh-page-number">RECORD NO. 002</p>
+        </section>
 
-        <section class="dashboard-content">
 
-            <!-- Book Statistics -->
-            <section class="book-summary">
+        <!-- HERO -->
+        <section class="bh-books-hero">
 
-                <div class="summary-card">
-                    <span>Total Book Titles</span>
-                    <strong id="totalTitles">0</strong>
+            <div class="bh-books-hero-copy">
+                <p class="bh-eyebrow">THE LIBRARY ARCHIVE · 2026</p>
+
+                <h1>Books &amp;<br><em>Collections.</em></h1>
+
+                <p class="bh-books-description">
+                    A curated record of the library's collection.
+                    Browse registered titles, monitor available copies,
+                    and maintain the archive.
+                </p>
+
+                <div class="bh-books-hero-bottom">
+                    <span>COLLECTION MANAGEMENT</span>
+                    <span>EST. BOOKHAVEN</span>
                 </div>
+            </div>
 
-                <div class="summary-card">
-                    <span>Total Book Copies</span>
-                    <strong id="totalCopies">0</strong>
-                </div>
+            <div class="bh-books-hero-art">
+                <div class="bh-books-art-label">ARCHIVE / 002</div>
 
-                <div class="summary-card">
-                    <span>Available Copies</span>
-                    <strong id="availableCopies">0</strong>
-                </div>
-
-            </section>
-
-            <!-- Book Collection -->
-            <section class="books-section">
-
-                <div class="section-header">
-                    <div>
-                        <h2>Book Collection</h2>
-                        <p>View, search, and manage registered books.</p>
+                <div class="bh-books-stack">
+                    <div class="bh-stack-book book-one">
+                        <span>THE ART OF READING</span>
                     </div>
-
-                    <input
-                        type="search"
-                        id="searchBooks"
-                        placeholder="Search by title, author, or ISBN..."
-                        aria-label="Search books"
-                    >
+                    <div class="bh-stack-book book-two">
+                        <span>HISTORY &amp; MEMORY</span>
+                    </div>
+                    <div class="bh-stack-book book-three">
+                        <span>THE WRITTEN WORD</span>
+                    </div>
                 </div>
 
-                <div class="table-container">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Title</th>
-                                <th>Author</th>
-                                <th>ISBN</th>
-                                <th>Category</th>
-                                <th>Quantity</th>
-                                <th>Available</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="booksTable">
-                            <tr>
-                                <td colspan="7" class="empty-message">
-                                    Loading books...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-            </section>
+                <p class="bh-art-caption">
+                    FIG. 02 — THE LIBRARY COLLECTION
+                </p>
+            </div>
 
         </section>
+
+
+        <!-- BOOK STATISTICS -->
+        <section class="bh-book-summary">
+
+            <div class="bh-book-stat bh-book-stat-featured">
+                <span class="bh-stat-index">01 / COLLECTION</span>
+                <p>TOTAL BOOK TITLES</p>
+                <strong id="totalTitles">0</strong>
+                <span class="bh-stat-note">Registered titles in the archive</span>
+            </div>
+
+            <div class="bh-book-stat">
+                <span class="bh-stat-index">02 / INVENTORY</span>
+                <p>TOTAL BOOK COPIES</p>
+                <strong id="totalCopies">0</strong>
+                <span class="bh-stat-note">All recorded physical copies</span>
+            </div>
+
+            <div class="bh-book-stat">
+                <span class="bh-stat-index">03 / AVAILABILITY</span>
+                <p>AVAILABLE COPIES</p>
+                <strong id="availableCopies">0</strong>
+                <span class="bh-stat-note">Copies currently available</span>
+            </div>
+
+        </section>
+
+
+        <!-- BOOK COLLECTION -->
+        <section class="bh-books-section">
+
+            <div class="bh-books-section-heading">
+
+                <div>
+                    <p class="bh-eyebrow">REGISTER / INDEX 002</p>
+                    <h2>The Book <em>Register.</em></h2>
+                    <p class="bh-section-description">
+                        View, search, and manage the library's registered books.
+                    </p>
+                </div>
+
+                <button id="addBookBtn" class="bh-add-book-btn">
+                    <span>+</span> ADD NEW BOOK
+                </button>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="bh-books-toolbar">
+
+                <div>
+                    <span class="bh-toolbar-label">ARCHIVE SEARCH</span>
+                    <p>Find a title, author, or ISBN number.</p>
+                </div>
+
+                <input
+                    type="search"
+                    id="searchBooks"
+                    placeholder="Search the collection..."
+                    aria-label="Search books"
+                >
+
+            </div>
+
+
+            <!-- TABLE -->
+            <div class="bh-books-table-wrap">
+
+                <table class="bh-books-table">
+
+                    <thead>
+                        <tr>
+                            <th>NO.</th>
+                            <th>BOOK TITLE</th>
+                            <th>AUTHOR</th>
+                            <th>ISBN</th>
+                            <th>CATEGORY</th>
+                            <th>QUANTITY</th>
+                            <th>AVAILABLE</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="booksTable">
+                        <tr>
+                            <td colspan="8" class="empty-message">
+                                RETRIEVING COLLECTION RECORDS...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="bh-table-footer">
+                <span>BOOKHAVEN / COLLECTION REGISTER</span>
+                <span>END OF RECORD SECTION</span>
+            </div>
+
+        </section>
+
+
+        <footer class="bh-books-footer">
+            <span>BOOKHAVEN — THE CATALOG BUREAU</span>
+            <span>AN ARCHIVE OF KNOWLEDGE.</span>
+        </footer>
 
     </main>
 
 </div>
 
-<!-- Add/Edit Book Modal -->
+
+<!-- ADD / EDIT BOOK MODAL -->
 <div id="bookModal" class="modal">
 
     <div class="modal-content">
 
         <div class="modal-header">
-            <h2 id="modalTitle">Add New Book</h2>
+            <div>
+                <p class="bh-eyebrow">COLLECTION RECORD / ENTRY</p>
+                <h2 id="modalTitle">Add New Book</h2>
+            </div>
 
             <button
                 type="button"
@@ -142,23 +245,24 @@
             </button>
         </div>
 
+
         <form id="bookForm">
 
             <input type="hidden" id="bookId">
 
-            <label for="bookTitle">Book Title</label>
-            <input type="text" id="bookTitle" required>
+            <label for="bookTitle">BOOK TITLE</label>
+            <input type="text" id="bookTitle" placeholder="Enter book title" required>
 
-            <label for="bookAuthor">Author</label>
-            <input type="text" id="bookAuthor" required>
+            <label for="bookAuthor">AUTHOR</label>
+            <input type="text" id="bookAuthor" placeholder="Enter author name" required>
 
             <label for="bookISBN">ISBN</label>
-            <input type="text" id="bookISBN">
+            <input type="text" id="bookISBN" placeholder="Enter ISBN number">
 
-            <label for="bookCategory">Category</label>
-            <input type="text" id="bookCategory" required>
+            <label for="bookCategory">CATEGORY</label>
+            <input type="text" id="bookCategory" placeholder="Enter book category" required>
 
-            <label for="bookQuantity">Quantity</label>
+            <label for="bookQuantity">QUANTITY</label>
             <input
                 type="number"
                 id="bookQuantity"
@@ -174,11 +278,11 @@
                     id="cancelBookBtn"
                     class="secondary-btn"
                 >
-                    Cancel
+                    CANCEL
                 </button>
 
                 <button type="submit" class="primary-btn">
-                    Save Book
+                    SAVE BOOK RECORD
                 </button>
 
             </div>
@@ -189,7 +293,8 @@
 
 </div>
 
-<!-- Scripts -->
+
+<!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/supabase.js"></script>
 <script src="../js/auth.js"></script>

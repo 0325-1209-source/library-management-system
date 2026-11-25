@@ -1,303 +1,976 @@
 
+/* ==========================================
+   BOOKHAVEN — THE CATALOG BUREAU
+   Institutional Archive / Editorial Brutalism
+========================================== */
+
+:root {
+    --bh-cocoa: #442D1C;
+    --bh-wine: #743014;
+    --bh-caramel: #84592B;
+    --bh-olive: #9D9167;
+    --bh-batter: #E8D1A7;
+
+    --bh-paper: #F4EBD9;
+    --bh-white: #FBF6EC;
+    --bh-muted: #89765D;
+    --bh-line: rgba(68, 45, 28, 0.22);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+html {
+    scroll-behavior: smooth;
 }
 
-.dashboard-layout {
-    display: flex;
+body.bookhaven-body {
+    background:
+        linear-gradient(
+            rgba(232, 209, 167, 0.78),
+            rgba(232, 209, 167, 0.84)
+        ),
+        url("librarydashboard.jpg")
+        center / cover fixed no-repeat;
+
+    color: var(--bh-cocoa);
+    font-family: Arial, Helvetica, sans-serif;
     min-height: 100vh;
 }
 
-/* Sidebar */
+/* ==========================================
+   HEADER / NAVIGATION
+========================================== */
 
-.sidebar {
-    width: 250px;
-    background: linear-gradient(180deg, #6d28d9, #4f46e5, #0891b2);
-    color: white;
-    padding: 25px 18px;
+.bh-header {
+    min-height: 91px;
+    background: var(--bh-cocoa);
+    color: var(--bh-batter);
+
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+    gap: 25px;
+    border-bottom: 4px solid var(--bh-wine);
+}
+
+.bh-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
     flex-shrink: 0;
 }
 
-.sidebar-brand {
-    padding: 10px;
-    margin-bottom: 35px;
+.bh-brand-symbol {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--bh-olive);
+
+    display: grid;
+    place-items: center;
+
+    font-family: Georgia, serif;
+    font-size: 27px;
 }
 
-.sidebar-brand h2 {
-    font-size: 20px;
-}
-
-.nav-heading {
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    color: #ddd6fe;
-    margin: 0 10px 15px;
-}
-
-.sidebar-nav {
+.bh-brand-name {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
-.nav-item {
-    display: block;
-    text-decoration: none;
-    color: #ede9fe;
-    padding: 13px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    transition: 0.2s;
+.bh-brand-name small {
+    font-family: monospace;
+    font-size: 8px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    color: var(--bh-olive);
 }
 
-.nav-item:hover,
-.nav-item.active {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-}
+/* NAVIGATION LINKS */
 
-.sidebar-bottom {
-    margin-top: auto;
-    padding-top: 30px;
-}
-
-.logout-btn {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 8px;
-    background: transparent;
-    color: white;
-    cursor: pointer;
-}
-
-.logout-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
-}
-
-/* Main content */
-
-.main-content {
+.bh-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
     flex: 1;
-    min-width: 0;
 }
 
-.topbar {
-    background: white;
-    padding: 24px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-.topbar h1 {
-    font-size: 23px;
-    margin-bottom: 5px;
-}
-
-.topbar p {
-    color: #64748b;
-    font-size: 13px;
-}
-
-#currentDate {
-    color: #64748b;
-    font-size: 13px;
-}
-
-.dashboard-content {
-    padding: 30px;
-}
-
-.welcome-section {
-    margin-bottom: 25px;
-}
-
-.welcome-section h2 {
-    font-size: 20px;
-    margin-bottom: 7px;
-}
-
-.welcome-section p {
-    font-size: 14px;
-    color: #64748b;
-}
-
-/* Statistics */
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 30px;
-}
-
-.stat-card {
-    background: white;
-    padding: 23px;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
-}
-
-.stat-card span {
-    display: block;
-    color: #64748b;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.stat-card strong {
-    font-size: 29px;
-    color: #5b21b6;
-}
-
-/* Transactions */
-
-.dashboard-section {
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
-    padding: 24px;
-}
-
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 22px;
-}
-
-.section-header h2 {
-    font-size: 17px;
-    margin-bottom: 6px;
-}
-
-.section-header p {
-    font-size: 13px;
-    color: #64748b;
-}
-
-.section-header a {
-    color: #5b21b6;
+.bh-nav-link {
+    color: #C8B99E;
     text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.table-responsive {
-    width: 100%;
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
+    font-size: 11px;
+    padding: 13px 11px;
+    transition: 0.2s;
     white-space: nowrap;
 }
 
-th, td {
+.bh-nav-link span {
+    font-family: monospace;
+    font-size: 9px;
+    color: var(--bh-olive);
+    margin-right: 5px;
+}
+
+.bh-nav-link:hover,
+.bh-nav-link.active {
+    background: var(--bh-wine);
+    color: var(--bh-white);
+}
+
+.bh-nav-link.active span {
+    color: var(--bh-batter);
+}
+
+/* SIGN OUT */
+
+.bh-logout {
+    border: 1px solid var(--bh-olive);
+    background: transparent;
+    color: var(--bh-batter);
+
+    padding: 12px 15px;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.bh-logout span {
+    margin-left: 8px;
+    font-size: 15px;
+}
+
+.bh-logout:hover {
+    background: var(--bh-batter);
+    color: var(--bh-cocoa);
+}
+
+/* ==========================================
+   MAIN AREA
+========================================== */
+
+.bh-main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 0 5%;
+}
+
+/* PAGE META */
+
+.bh-page-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px 0;
+
+    border-bottom: 1px solid var(--bh-line);
+
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--bh-caramel);
+}
+
+#currentDate {
+    color: var(--bh-muted);
+}
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.bh-hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+
+    min-height: 360px;
+    margin: 30px 0 65px;
+
+    border: 1px solid var(--bh-cocoa);
+}
+
+.bh-hero-copy {
+    background: var(--bh-paper);
+    padding: 42px 48px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bh-overline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--bh-caramel);
+}
+
+.bh-live-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--bh-wine);
+    border-radius: 50%;
+}
+
+.bh-hero-copy h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 0.99;
+    letter-spacing: -4px;
+
+    margin: 27px 0 20px;
+}
+
+.bh-hero-copy h1 em {
+    color: var(--bh-wine);
+    font-weight: normal;
+}
+
+.bh-hero-copy > p {
+    max-width: 430px;
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--bh-muted);
+}
+
+.bh-hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: 45px;
+    padding-top: 15px;
+    border-top: 1px solid var(--bh-line);
+
+    font-family: monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--bh-caramel);
+}
+
+/* ==========================================
+   HERO ART / BOOK COMPOSITION
+========================================== */
+
+.bh-hero-art {
+    background: var(--bh-cocoa);
+    color: var(--bh-batter);
+
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.bh-hero-art::before {
+    content: "B";
+    position: absolute;
+
+    font-family: Georgia, serif;
+    font-size: 300px;
+    font-weight: bold;
+
+    color: rgba(232, 209, 167, 0.035);
+
+    right: -20px;
+    bottom: -95px;
+}
+
+.bh-art-top,
+.bh-art-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-family: monospace;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: var(--bh-olive);
+
+    position: relative;
+    z-index: 1;
+}
+
+.bh-book-stack {
+    height: 195px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.bh-book {
+    height: 165px;
+    flex: 1;
+    max-width: 115px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 13px 10px;
+    border-left: 5px solid rgba(0, 0, 0, 0.18);
+
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.18);
+}
+
+.bh-book span,
+.bh-book small {
+    font-family: monospace;
+    font-size: 8px;
+}
+
+.bh-book strong {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.1;
+    font-weight: normal;
+}
+
+.book-one {
+    background: var(--bh-wine);
+    transform: rotate(-7deg) translateY(10px);
+}
+
+.book-two {
+    background: var(--bh-olive);
+    color: var(--bh-cocoa);
+    height: 185px;
+    transform: translateY(-5px);
+}
+
+.book-three {
+    background: var(--bh-caramel);
+    transform: rotate(7deg) translateY(10px);
+}
+
+.bh-art-bottom {
+    border-top: 1px solid rgba(232, 209, 167, 0.25);
+    padding-top: 15px;
+}
+
+/* ==========================================
+   STATISTICS SECTION
+========================================== */
+
+.bh-stat-section {
+    margin-bottom: 70px;
+}
+
+.bh-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    border-bottom: 1px solid var(--bh-cocoa);
+    padding-bottom: 17px;
+    margin-bottom: 0;
+}
+
+.bh-section-index {
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--bh-wine);
+}
+
+.bh-section-heading h2,
+.bh-ledger-heading h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+    font-size: 30px;
+    margin-top: 9px;
+}
+
+.bh-section-note {
+    font-family: monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--bh-muted);
+}
+
+/* STAT GRID */
+
+.bh-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border-left: 1px solid var(--bh-line);
+}
+
+.bh-stat {
+    grid-column: span 1;
+    min-height: 165px;
+
+    padding: 20px 17px;
+
+    border-right: 1px solid var(--bh-line);
+    border-bottom: 1px solid var(--bh-line);
+
+    transition: background 0.2s;
+}
+
+.bh-stat:hover {
+    background: rgba(244, 235, 217, 0.7);
+}
+
+.bh-stat:first-child {
+    grid-column: span 2;
+    background: var(--bh-cocoa);
+    color: var(--bh-batter);
+}
+
+.bh-stat:first-child:hover {
+    background: #513723;
+}
+
+.bh-stat:nth-child(2),
+.bh-stat:nth-child(3) {
+    grid-column: span 1;
+}
+
+.bh-stat:nth-child(4),
+.bh-stat:nth-child(5) {
+    grid-column: span 1;
+}
+
+.bh-stat-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+
+    font-family: monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--bh-caramel);
+}
+
+.featured-stat .bh-stat-top {
+    color: var(--bh-olive);
+}
+
+.bh-stat strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 43px;
+    font-weight: normal;
+    margin: 24px 0 9px;
+    line-height: 1;
+    overflow-wrap: anywhere;
+}
+
+.bh-stat p {
+    font-size: 10px;
+    color: var(--bh-muted);
+}
+
+.featured-stat p {
+    color: #C8B99E;
+}
+
+/* ==========================================
+   TRANSACTION LEDGER
+========================================== */
+
+.bh-ledger-section {
+    margin-bottom: 65px;
+}
+
+.bh-ledger-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+
+    padding-bottom: 23px;
+}
+
+.bh-ledger-heading > div > p {
+    font-size: 11px;
+    color: var(--bh-muted);
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.bh-view-all {
+    text-decoration: none;
+    color: var(--bh-wine);
+
+    font-family: monospace;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid var(--bh-wine);
+    padding-bottom: 7px;
+    white-space: nowrap;
+}
+
+.bh-view-all span {
+    margin-left: 8px;
+    font-size: 14px;
+}
+
+.bh-view-all:hover {
+    color: var(--bh-cocoa);
+    border-color: var(--bh-cocoa);
+}
+
+/* TABLE */
+
+.bh-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--bh-line);
+    background: var(--bh-paper);
+}
+
+.bh-table {
+    width: 100%;
+    border-collapse: collapse;
     text-align: left;
-    padding: 14px;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 13px;
+    white-space: nowrap;
 }
 
-th {
-    background: #f8fafc;
-    color: #64748b;
+.bh-table th {
+    padding: 16px 17px;
+
+    background: var(--bh-cocoa);
+    color: var(--bh-batter);
+
+    font-family: monospace;
+    font-size: 8px;
+    font-weight: normal;
+    letter-spacing: 1.3px;
+
+    text-align: left;
 }
 
-td {
-    color: #334155;
+.bh-table td {
+    padding: 17px;
+    border-bottom: 1px solid var(--bh-line);
+
+    font-size: 11px;
+    color: var(--bh-cocoa);
 }
+
+.bh-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bh-table tbody tr:hover {
+    background: rgba(157, 145, 103, 0.12);
+}
+
+.bh-loading {
+    text-align: center;
+    font-family: monospace;
+    font-size: 10px !important;
+    letter-spacing: 1px;
+    color: var(--bh-muted) !important;
+    padding: 35px !important;
+}
+
+/* EXISTING STATUS CLASS COMPATIBILITY */
 
 .status-badge {
     display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 0;
+
+    font-family: monospace;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
 }
 
 .status-borrowed {
-    background: #fef3c7;
-    color: #92400e;
+    background: #E8D1A7;
+    color: #743014;
 }
 
 .status-returned {
-    background: #dcfce7;
-    color: #166534;
+    background: #D7DCC1;
+    color: #44512E;
 }
 
 .status-overdue {
-    background: #fee2e2;
-    color: #b91c1c;
+    background: #E4B8A4;
+    color: #743014;
 }
 
 .empty-message {
     text-align: center;
-    padding: 25px;
-    color: #64748b;
+    padding: 30px !important;
+    color: var(--bh-muted) !important;
 }
 
-@media (max-width: 1000px) {
-    .stats-grid {
+/* LEDGER FOOTER */
+
+.bh-ledger-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 13px 0;
+    border-bottom: 1px solid var(--bh-line);
+
+    font-family: monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--bh-muted);
+}
+
+/* ==========================================
+   PAGE FOOTER
+========================================== */
+
+.bh-footer {
+    border-top: 1px solid var(--bh-cocoa);
+    padding: 23px 0;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    font-family: monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: var(--bh-muted);
+}
+
+.bh-footer div {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.bh-footer strong {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    color: var(--bh-cocoa);
+}
+
+/* ==========================================
+   TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .bh-header {
+        flex-wrap: wrap;
+        padding: 18px 4%;
+        gap: 15px;
+    }
+
+    .bh-navigation {
+        order: 3;
+        flex-basis: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .bh-main {
+        padding: 0 4%;
+    }
+
+    .bh-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bh-stat:first-child {
+        grid-column: span 1;
+    }
+
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    .bh-header {
+        padding: 17px 20px;
+    }
+
+    .bh-brand {
+        flex: 1;
+    }
+
+    .bh-navigation {
+        gap: 3px;
+    }
+
+    .bh-nav-link {
+        font-size: 10px;
+        padding: 11px 10px;
+    }
+
+    .bh-main {
+        padding: 0 20px;
+    }
+
+    .bh-page-meta {
+        font-size: 8px;
+        gap: 10px;
+    }
+
+    .bh-hero {
+        grid-template-columns: 1fr;
+        margin: 20px 0 45px;
+    }
+
+    .bh-hero-copy {
+        padding: 35px 25px;
+        min-height: 340px;
+    }
+
+    .bh-hero-copy h1 {
+        font-size: 52px;
+        letter-spacing: -3px;
+    }
+
+    .bh-hero-bottom {
+        margin-top: 35px;
+        flex-wrap: wrap;
+    }
+
+    .bh-hero-art {
+        min-height: 290px;
+    }
+
+    .bh-stat-section {
+        margin-bottom: 50px;
+    }
+
+    .bh-section-heading {
+        align-items: flex-start;
+        gap: 12px;
+        flex-direction: column;
+    }
+
+    .bh-section-heading h2,
+    .bh-ledger-heading h2 {
+        font-size: 27px;
+    }
+
+    .bh-stat-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-}
 
-@media (max-width: 700px) {
-    .dashboard-layout {
+    .bh-stat,
+    .bh-stat:first-child,
+    .bh-stat:nth-child(2),
+    .bh-stat:nth-child(3),
+    .bh-stat:nth-child(4),
+    .bh-stat:nth-child(5) {
+        grid-column: span 1;
+        min-height: 145px;
+        padding: 17px 13px;
+    }
+
+    .bh-stat strong {
+        font-size: 35px;
+    }
+
+    .bh-ledger-heading {
+        align-items: flex-start;
         flex-direction: column;
     }
 
-    .sidebar {
-        width: 100%;
-        padding: 15px;
+    .bh-ledger-footer {
+        font-size: 7px;
+        flex-wrap: wrap;
     }
 
-    .sidebar-brand {
-        margin-bottom: 15px;
-    }
-
-    .sidebar-nav {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .sidebar-bottom {
-        margin-top: 15px;
-        padding-top: 0;
-    }
-
-    .topbar {
-        padding: 20px;
-    }
-
-    .dashboard-content {
-        padding: 18px;
-    }
-}
-
-@media (max-width: 450px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .topbar {
+    .bh-footer {
         flex-direction: column;
         align-items: flex-start;
-        gap: 10px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .bh-brand-name {
+        font-size: 12px;
+    }
+
+    .bh-brand-name small {
+        font-size: 7px;
+    }
+
+    .bh-logout {
+        padding: 10px;
+    }
+
+    .bh-hero-copy h1 {
+        font-size: 44px;
+    }
+
+    .bh-stat-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .bh-stat strong {
+        font-size: 30px;
+    }
+
+}
+
+/* ==========================================
+   BOOKHAVEN — COMPACT LAYOUT UPDATE
+========================================== */
+
+/* Wider dashboard */
+
+.bh-main {
+    max-width: 1700px;
+    padding: 0 2.5%;
+}
+
+/* Reduce header spacing */
+
+.bh-header {
+    padding-left: 3%;
+    padding-right: 3%;
+    min-height: 82px;
+}
+
+/* Navigation font size */
+
+.bh-nav-link {
+    font-size: 13px;
+    padding: 14px 13px;
+    letter-spacing: 0.2px;
+}
+
+.bh-nav-link span {
+    font-size: 10px;
+}
+
+/* Reduce vertical empty spaces */
+
+.bh-page-meta {
+    padding: 15px 0;
+}
+
+.bh-hero {
+    margin: 18px 0 40px;
+    min-height: 320px;
+}
+
+.bh-hero-copy {
+    padding: 32px 38px;
+}
+
+.bh-hero-copy h1 {
+    margin: 22px 0 16px;
+}
+
+.bh-hero-bottom {
+    margin-top: 30px;
+}
+
+.bh-stat-section {
+    margin-bottom: 40px;
+}
+
+.bh-ledger-section {
+    margin-bottom: 35px;
+}
+
+/* Make statistic sections more solid
+   so the background image doesn't affect readability */
+
+.bh-stat:not(:first-child) {
+    background: rgba(244, 235, 217, 0.94);
+}
+
+.bh-stat:not(:first-child):hover {
+    background: #F4EBD9;
+}
+
+/* More compact ledger */
+
+.bh-table th {
+    padding: 13px 16px;
+}
+
+.bh-table td {
+    padding: 14px 16px;
+}
+
+/* Reduce footer spacing */
+
+.bh-footer {
+    padding: 17px 0;
+}
+
+/* Responsive adjustments */
+
+@media (max-width: 1100px) {
+    .bh-main {
+        padding: 0 3%;
+    }
+
+    .bh-nav-link {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 650px) {
+    body.bookhaven-body {
+        background-attachment: scroll;
+    }
+
+    .bh-main {
+        padding: 0 15px;
+    }
+
+    .bh-navigation {
+        gap: 3px;
+    }
+
+    .bh-nav-link {
+        font-size: 12px;
+        padding: 11px 10px;
+    }
+
+    .bh-hero {
+        margin: 15px 0 35px;
     }
 }

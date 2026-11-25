@@ -1,205 +1,339 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Borrowing | Library Management System</title>
+    <title>Borrowing | BOOKHAVEN — The Catalog Bureau</title>
 
-    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/borrowing.css">
 </head>
-<body>
 
-<div class="dashboard-layout">
+<body class="bookhaven-body">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="sidebar-brand">
-            <h2>Library System</h2>
-        </div>
+<div class="bh-layout">
 
-        <p class="nav-heading">MAIN MENU</p>
+    <!-- HEADER -->
+    <header class="bh-header">
 
-        <nav class="sidebar-nav">
-            <a href="../dashboard.html" class="nav-item">Dashboard</a>
-            <a href="books.html" class="nav-item">Books</a>
-            <a href="borrowers.html" class="nav-item">Borrowers</a>
-            <a href="borrowing.html" class="nav-item active">Borrowing</a>
-            <a href="returns.html" class="nav-item">Returns</a>
-            <a href="transactions.html" class="nav-item">Transactions</a>
+        <a href="../dashboard.html" class="bh-brand">
+            <span class="bh-brand-symbol">B.</span>
+
+            <span class="bh-brand-text">
+                <strong class="bh-brand-name">BOOKHAVEN</strong>
+                <small>THE CATALOG BUREAU</small>
+            </span>
+        </a>
+
+        <nav class="bh-navigation">
+            <a href="../dashboard.html" class="bh-nav-link">
+                <span>01</span> Dashboard
+            </a>
+
+            <a href="books.html" class="bh-nav-link">
+                <span>02</span> Books
+            </a>
+
+            <a href="borrowers.html" class="bh-nav-link">
+                <span>03</span> Borrowers
+            </a>
+
+            <a href="borrowing.html" class="bh-nav-link active">
+                <span>04</span> Borrowing
+            </a>
+
+            <a href="returns.html" class="bh-nav-link">
+                <span>05</span> Returns
+            </a>
+
+            <a href="transactions.html" class="bh-nav-link">
+                <span>06</span> Transactions
+            </a>
         </nav>
 
-        <div class="sidebar-bottom">
-            <button type="button" id="logoutBtn" class="logout-btn">
-                Sign Out
-            </button>
-        </div>
-    </aside>
+        <button type="button" id="logoutBtn" class="bh-logout">
+            SIGN OUT ↗
+        </button>
+
+    </header>
+
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="bh-main">
 
-        <header class="topbar">
-            <div>
-                <h1>Borrowing</h1>
-                <p>Process and manage library book loans.</p>
+        <!-- PAGE META -->
+        <div class="bh-page-meta">
+            <span>COLLECTION MANAGEMENT / BORROWING</span>
+            <span id="currentDate"></span>
+        </div>
+
+
+        <!-- HERO -->
+        <section class="bh-hero borrowing-hero">
+
+            <div class="bh-hero-copy">
+
+                <span class="bh-eyebrow">
+                    <span class="bh-eyebrow-line"></span>
+                    CIRCULATION DEPARTMENT — 04
+                </span>
+
+                <h1>
+                    The Art of<br>
+                    <em>Circulation.</em>
+                </h1>
+
+                <p>
+                    Manage book loans, organize borrowing requests,
+                    and keep every library transaction in order.
+                </p>
+
+                <div class="bh-hero-bottom">
+                    <span>BOOK LOAN REGISTER</span>
+                    <span>EST. MMXXVI</span>
+                </div>
+
             </div>
 
-            <span id="currentDate"></span>
-        </header>
+            <div class="bh-hero-art borrowing-hero-art">
+                <div class="borrowing-art-label">ARCHIVE RECORD / 004</div>
 
-        <section class="dashboard-content">
+                <div class="borrowing-book-illustration">
+                    <div class="borrowing-book-spine">
+                        <span>THE</span>
+                        <strong>LOAN</strong>
+                        <strong>REGISTER</strong>
+                        <small>BOOKHAVEN LIBRARY</small>
+                    </div>
 
-            <!-- BORROWING STATISTICS -->
-            <section class="stats-grid borrowing-stats">
+                    <div class="borrowing-book-pages"></div>
+                </div>
 
-                <div class="stat-card">
-                    <span>Active Borrowings</span>
+                <div class="borrowing-art-caption">
+                    <span>FIG. 04</span>
+                    <span>THE CIRCULATION COLLECTION</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="bh-stat-section borrowing-stat-section">
+
+            <div class="bh-section-heading">
+                <div>
+                    <span class="bh-section-index">01 / OVERVIEW</span>
+                    <h2>Circulation Summary</h2>
+                </div>
+
+                <span class="bh-section-note">LIVE RECORDS</span>
+            </div>
+
+            <div class="bh-stat-grid borrowing-stat-grid">
+
+                <article class="bh-stat featured-stat">
+                    <span class="bh-stat-label">ACTIVE BORROWINGS</span>
                     <strong id="activeBorrowings">0</strong>
-                </div>
+                    <small>Currently in circulation</small>
+                    <span class="bh-stat-mark">01</span>
+                </article>
 
-                <div class="stat-card">
-                    <span>Overdue Borrowings</span>
+                <article class="bh-stat">
+                    <span class="bh-stat-label">OVERDUE BORROWINGS</span>
                     <strong id="overdueBorrowings">0</strong>
-                </div>
+                    <small>Past their return date</small>
+                    <span class="bh-stat-mark">02</span>
+                </article>
 
-                <div class="stat-card">
-                    <span>Queued Requests</span>
+                <article class="bh-stat">
+                    <span class="bh-stat-label">QUEUED REQUESTS</span>
                     <strong id="queuedRequests">0</strong>
+                    <small>Waiting to be processed</small>
+                    <span class="bh-stat-mark">03</span>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- NEW BORROWING -->
+        <section class="bh-ledger-section borrowing-panel">
+
+            <div class="bh-section-heading">
+                <div>
+                    <span class="bh-section-index">02 / NEW RECORD</span>
+                    <h2>Register a Book Loan</h2>
+                    <p class="bh-section-description">
+                        Assign a borrower, select a book, and establish its return date.
+                    </p>
                 </div>
 
-            </section>
+                <span class="bh-section-note">FORM 004-A</span>
+            </div>
 
-            <!-- NEW BORROWING -->
-            <section class="dashboard-section borrowing-section">
+            <form id="borrowingForm" class="borrowing-form">
 
-                <div class="section-header">
-                    <div>
-                        <h2>New Borrowing</h2>
-                        <p>Select a borrower, book, and due date.</p>
+                <div class="borrowing-form-grid">
+
+                    <div class="borrowing-field">
+                        <label for="borrowerSelect">
+                            <span>01</span> BORROWER
+                        </label>
+
+                        <select id="borrowerSelect" required>
+                            <option value="">Select a borrower</option>
+                        </select>
+
+                        <small>Choose a registered library borrower.</small>
                     </div>
+
+
+                    <div class="borrowing-field">
+                        <label for="bookSelect">
+                            <span>02</span> BOOK TITLE
+                        </label>
+
+                        <select id="bookSelect" required>
+                            <option value="">Select an available book</option>
+                        </select>
+
+                        <small>Only books with available copies are listed.</small>
+                    </div>
+
+
+                    <div class="borrowing-field">
+                        <label for="dueDate">
+                            <span>03</span> RETURN DEADLINE
+                        </label>
+
+                        <input type="date" id="dueDate" required>
+
+                        <small>Specify the expected return date.</small>
+                    </div>
+
                 </div>
 
-                <form id="borrowingForm">
 
-                    <div class="form-grid">
-
-                        <div class="form-group">
-                            <label for="borrowerSelect">Borrower</label>
-                            <select id="borrowerSelect" required>
-                                <option value="">Select a borrower</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="bookSelect">Book</label>
-                            <select id="bookSelect" required>
-                                <option value="">Select an available book</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="dueDate">Due Date</label>
-                            <input type="date" id="dueDate" required>
-                        </div>
-
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" id="queueBorrowingBtn" class="primary-btn">
-                            Add to Borrowing Queue
-                        </button>
-                    </div>
-
-                </form>
-            </section>
-
-            <!-- BORROWING QUEUE -->
-            <section class="dashboard-section borrowing-section">
-
-                <div class="section-header">
-                    <div>
-                        <h2>Borrowing Request Queue</h2>
-                        <p>Requests are processed in the order they are received.</p>
-                    </div>
-
-                    <span class="queue-count" id="queueCount">0 requests</span>
-                </div>
-
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Position</th>
-                                <th>Borrower</th>
-                                <th>Book</th>
-                                <th>Due Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="queueTable">
-                            <tr>
-                                <td colspan="5" class="empty-message">
-                                    No pending requests.
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-            </section>
-
-            <!-- ACTIVE BORROWINGS -->
-            <section class="dashboard-section borrowing-section">
-
-                <div class="section-header">
-                    <div>
-                        <h2>Active Borrowings</h2>
-                        <p>Books currently borrowed and not yet returned.</p>
-                    </div>
+                <div class="borrowing-form-footer">
+                    <span>ALL FIELDS ARE REQUIRED</span>
 
                     <button
-                        type="button"
-                        id="undoBorrowingBtn"
-                        class="secondary-btn"
-                        disabled
+                        type="submit"
+                        id="queueBorrowingBtn"
+                        class="bh-primary-button"
                     >
-                        Undo Last Borrowing
+                        ADD TO BORROWING QUEUE
+                        <span>↗</span>
                     </button>
                 </div>
 
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Borrower</th>
-                                <th>Book</th>
-                                <th>Borrow Date</th>
-                                <th>Due Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="activeBorrowingsTable">
-                            <tr>
-                                <td colspan="5" class="empty-message">
-                                    Loading borrowings...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-            </section>
+            </form>
 
         </section>
+
+
+        <!-- BORROWING QUEUE -->
+        <section class="bh-ledger-section borrowing-panel">
+
+            <div class="bh-section-heading">
+                <div>
+                    <span class="bh-section-index">03 / PROCESSING</span>
+                    <h2>Borrowing Request Queue</h2>
+                    <p class="bh-section-description">
+                        Requests are arranged according to their order of submission.
+                    </p>
+                </div>
+
+                <span class="bh-queue-count" id="queueCount">0 requests</span>
+            </div>
+
+
+            <div class="bh-table-wrap">
+                <table class="bh-table borrowing-table">
+                    <thead>
+                        <tr>
+                            <th>POSITION</th>
+                            <th>BORROWER</th>
+                            <th>BOOK TITLE</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="queueTable">
+                        <tr>
+                            <td colspan="5" class="bh-loading">
+                                NO PENDING REQUESTS.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVE BORROWINGS -->
+        <section class="bh-ledger-section borrowing-panel">
+
+            <div class="bh-section-heading borrowing-active-heading">
+                <div>
+                    <span class="bh-section-index">04 / CURRENT RECORDS</span>
+                    <h2>Active Borrowings</h2>
+                    <p class="bh-section-description">
+                        Books currently checked out and awaiting return.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="undoBorrowingBtn"
+                    class="bh-secondary-button"
+                    disabled
+                >
+                    ↶ UNDO LAST BORROWING
+                </button>
+            </div>
+
+
+            <div class="bh-table-wrap">
+                <table class="bh-table borrowing-table">
+                    <thead>
+                        <tr>
+                            <th>BORROWER</th>
+                            <th>BOOK TITLE</th>
+                            <th>DATE BORROWED</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activeBorrowingsTable">
+                        <tr>
+                            <td colspan="5" class="bh-loading">
+                                RETRIEVING CIRCULATION RECORDS...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="bh-footer">
+            <span>BOOKHAVEN — THE CATALOG BUREAU</span>
+            <span>THE CIRCULATION REGISTER / 2026</span>
+        </footer>
+
     </main>
 
 </div>
 
+
+<!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../js/supabase.js"></script>
 <script src="../js/auth.js"></script>

@@ -4,147 +4,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Transactions | Library Management System</title>
+    <title>Transactions | BOOKHAVEN — The Catalog Bureau</title>
 
-    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/transactions.css">
 </head>
-<body>
 
-<div class="dashboard-layout">
+<body class="bookhaven-body">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <div class="sidebar-brand">
-            <h2>Library System</h2>
-        </div>
+<div class="bh-layout">
 
-        <p class="nav-heading">MAIN MENU</p>
+    <!-- HEADER -->
+    <header class="bh-header">
 
-        <nav class="sidebar-nav">
-            <a href="../dashboard.html" class="nav-item">Dashboard</a>
-            <a href="books.html" class="nav-item">Books</a>
-            <a href="borrowers.html" class="nav-item">Borrowers</a>
-            <a href="borrowing.html" class="nav-item">Borrowing</a>
-            <a href="returns.html" class="nav-item">Returns</a>
-            <a href="transactions.html" class="nav-item active">Transactions</a>
+        <a href="../dashboard.html" class="bh-brand">
+            <span class="bh-brand-symbol">B.</span>
+
+            <span class="bh-brand-text">
+                <strong class="bh-brand-name">BOOKHAVEN</strong>
+                <small>THE CATALOG BUREAU</small>
+            </span>
+        </a>
+
+        <nav class="bh-navigation">
+            <a href="../dashboard.html" class="bh-nav-link">
+                <span>01</span> Dashboard
+            </a>
+
+            <a href="books.html" class="bh-nav-link">
+                <span>02</span> Books
+            </a>
+
+            <a href="borrowers.html" class="bh-nav-link">
+                <span>03</span> Borrowers
+            </a>
+
+            <a href="borrowing.html" class="bh-nav-link">
+                <span>04</span> Borrowing
+            </a>
+
+            <a href="returns.html" class="bh-nav-link">
+                <span>05</span> Returns
+            </a>
+
+            <a href="transactions.html" class="bh-nav-link active">
+                <span>06</span> Transactions
+            </a>
         </nav>
 
-        <div class="sidebar-bottom">
-            <button type="button" id="logoutBtn" class="logout-btn">
-                Sign Out
-            </button>
-        </div>
-    </aside>
+        <button type="button" id="logoutBtn" class="bh-logout">
+            SIGN OUT ↗
+        </button>
+
+    </header>
+
 
     <!-- MAIN CONTENT -->
-    <main class="main-content">
+    <main class="bh-main">
 
-        <header class="topbar">
-            <div>
-                <h1>Transaction History</h1>
-                <p>View and monitor all library borrowing and return records.</p>
+        <!-- PAGE META -->
+        <div class="bh-page-meta">
+            <span>COLLECTION MANAGEMENT / TRANSACTIONS</span>
+            <span>RECORD NO. 006</span>
+        </div>
+
+
+        <!-- HERO -->
+        <section class="bh-hero transactions-hero">
+
+            <div class="bh-hero-copy">
+
+                <span class="bh-eyebrow">
+                    <span class="bh-eyebrow-line"></span>
+                    ARCHIVE DEPARTMENT — 06
+                </span>
+
+                <h1>
+                    Every Movement,<br>
+                    <em>On Record.</em>
+                </h1>
+
+                <p>
+                    Review the complete history of library circulation,
+                    from borrowed materials to successfully returned books.
+                </p>
+
+                <div class="bh-hero-bottom">
+                    <span>TRANSACTION HISTORY REGISTER</span>
+                    <span>EST. MMXXVI</span>
+                </div>
+
             </div>
 
-            <span id="currentDate"></span>
-        </header>
 
-        <section class="dashboard-content">
+            <div class="bh-hero-art transactions-hero-art">
 
-            <!-- TRANSACTION STATISTICS -->
-            <section class="stats-grid transaction-stats">
+                <span class="transactions-art-label">
+                    ARCHIVE RECORD / 006
+                </span>
 
-                <div class="stat-card">
-                    <span>Total Transactions</span>
-                    <strong id="totalTransactions">0</strong>
-                </div>
+                <div class="transactions-document">
 
-                <div class="stat-card">
-                    <span>Currently Borrowed</span>
-                    <strong id="borrowedTransactions">0</strong>
-                </div>
-
-                <div class="stat-card">
-                    <span>Returned Books</span>
-                    <strong id="returnedTransactions">0</strong>
-                </div>
-
-                <div class="stat-card">
-                    <span>Overdue Books</span>
-                    <strong id="overdueTransactions">0</strong>
-                </div>
-
-            </section>
-
-            <!-- TRANSACTION RECORDS -->
-            <section class="dashboard-section transaction-section">
-
-                <div class="section-header">
-                    <div>
-                        <h2>All Transactions</h2>
-                        <p>Complete history of library book transactions.</p>
-                    </div>
-                </div>
-
-                <!-- SEARCH AND FILTER -->
-                <div class="transaction-controls">
-
-                    <div class="search-group">
-                        <input
-                            type="search"
-                            id="transactionSearch"
-                            placeholder="Search borrower or book..."
-                            aria-label="Search transactions"
-                        >
+                    <div class="transactions-document-top">
+                        <span>BH / 006</span>
+                        <span>OFFICIAL REGISTER</span>
                     </div>
 
-                    <div class="filter-group">
-                        <select id="statusFilter" aria-label="Filter by status">
-                            <option value="all">All Transactions</option>
-                            <option value="Borrowed">Borrowed</option>
-                            <option value="Returned">Returned</option>
-                            <option value="Overdue">Overdue</option>
-                        </select>
+                    <div class="transactions-document-title">
+                        TRANSACTION<br>
+                        HISTORY
+                    </div>
+
+                    <div class="transactions-document-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="transactions-document-bottom">
+                        BOOKHAVEN LIBRARY
                     </div>
 
                 </div>
 
-                <!-- TRANSACTION TABLE -->
-                <div class="table-responsive">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Transaction ID</th>
-                                <th>Borrower</th>
-                                <th>Book Title</th>
-                                <th>Borrow Date</th>
-                                <th>Due Date</th>
-                                <th>Return Date</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="transactionsTable">
-                            <tr>
-                                <td colspan="7" class="empty-message">
-                                    Loading transactions...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="transactions-art-caption">
+                    <span>FIG. 06</span>
+                    <span>THE CIRCULATION ARCHIVE</span>
                 </div>
 
-                <div class="transaction-footer">
-                    <span id="transactionCount">0 transactions</span>
-                </div>
-
-            </section>
+            </div>
 
         </section>
+
+
+        <!-- TRANSACTION STATISTICS -->
+        <section class="bh-stat-section transactions-stat-section">
+
+            <div class="bh-section-heading">
+                <div>
+                    <span class="bh-section-index">01 / CIRCULATION STATUS</span>
+                    <h2>Transaction Overview</h2>
+                </div>
+
+                <span class="bh-section-note">LIVE RECORDS</span>
+            </div>
+
+
+            <div class="transactions-stat-grid">
+
+                <article class="transactions-stat-item">
+                    <span class="transaction-stat-index">01</span>
+
+                    <div class="transaction-stat-number" id="totalTransactions">
+                        0
+                    </div>
+
+                    <h3>TOTAL TRANSACTIONS</h3>
+                    <p>All recorded activities</p>
+                </article>
+
+
+                <article class="transactions-stat-item">
+                    <span class="transaction-stat-index">02</span>
+
+                    <div class="transaction-stat-number" id="borrowedTransactions">
+                        0
+                    </div>
+
+                    <h3>CURRENTLY BORROWED</h3>
+                    <p>Books awaiting return</p>
+                </article>
+
+
+                <article class="transactions-stat-item">
+                    <span class="transaction-stat-index">03</span>
+
+                    <div class="transaction-stat-number" id="returnedTransactions">
+                        0
+                    </div>
+
+                    <h3>RETURNED BOOKS</h3>
+                    <p>Completed transactions</p>
+                </article>
+
+
+                <article class="transactions-stat-item">
+                    <span class="transaction-stat-index">04</span>
+
+                    <div class="transaction-stat-number" id="overdueTransactions">
+                        0
+                    </div>
+
+                    <h3>OVERDUE BOOKS</h3>
+                    <p>Past their expected return date</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTION RECORDS -->
+        <section class="bh-ledger-section transaction-section">
+
+            <div class="bh-section-heading transaction-table-heading">
+
+                <div>
+                    <span class="bh-section-index">02 / COMPLETE ARCHIVE</span>
+
+                    <h2>All Transactions</h2>
+
+                    <p class="bh-section-description">
+                        Complete history of library book borrowing and return records.
+                    </p>
+                </div>
+
+                <div class="transaction-record-label">
+                    <span>REGISTER</span>
+                    <strong>NO. 006</strong>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="transaction-controls">
+
+                <div class="transaction-search">
+                    <label for="transactionSearch">SEARCH THE REGISTER</label>
+
+                    <input
+                        type="search"
+                        id="transactionSearch"
+                        placeholder="Search borrower or book..."
+                        aria-label="Search transactions"
+                    >
+                </div>
+
+
+                <div class="transaction-filter">
+                    <label for="statusFilter">FILTER BY STATUS</label>
+
+                    <select id="statusFilter" aria-label="Filter by status">
+                        <option value="all">All Transactions</option>
+                        <option value="Borrowed">Borrowed</option>
+                        <option value="Returned">Returned</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- TRANSACTION TABLE -->
+            <div class="bh-table-wrap">
+
+                <table class="bh-table transactions-table">
+
+                    <thead>
+                        <tr>
+                            <th>TRANSACTION ID</th>
+                            <th>BORROWER</th>
+                            <th>BOOK TITLE</th>
+                            <th>BORROW DATE</th>
+                            <th>DUE DATE</th>
+                            <th>RETURN DATE</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionsTable">
+                        <tr>
+                            <td colspan="7" class="bh-loading">
+                                RETRIEVING TRANSACTION RECORDS...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div class="transaction-table-footer">
+                <span>BOOKHAVEN / TRANSACTION REGISTER</span>
+                <span id="transactionCount">0 transactions</span>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="bh-footer">
+            <span>BOOKHAVEN — THE CATALOG BUREAU</span>
+            <span>THE TRANSACTION ARCHIVE / 2026</span>
+        </footer>
+
     </main>
 
 </div>
+
 
 <!-- SCRIPTS -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

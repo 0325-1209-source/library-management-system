@@ -4,111 +4,252 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book Returns | Library Management System</title>
+    <title>Returns | BOOKHAVEN — The Catalog Bureau</title>
 
-    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/returns.css">
 </head>
-<body>
 
-    <div class="dashboard-layout">
+<body class="bookhaven-body">
 
-        <aside class="sidebar">
-            <div class="sidebar-brand">
-                <h2>Library System</h2>
+<div class="bh-layout">
+
+    <!-- HEADER -->
+    <header class="bh-header">
+
+        <a href="../dashboard.html" class="bh-brand">
+            <span class="bh-brand-symbol">B.</span>
+
+            <span class="bh-brand-text">
+                <strong class="bh-brand-name">BOOKHAVEN</strong>
+                <small>THE CATALOG BUREAU</small>
+            </span>
+        </a>
+
+        <nav class="bh-navigation">
+            <a href="../dashboard.html" class="bh-nav-link">
+                <span>01</span> Dashboard
+            </a>
+
+            <a href="books.html" class="bh-nav-link">
+                <span>02</span> Books
+            </a>
+
+            <a href="borrowers.html" class="bh-nav-link">
+                <span>03</span> Borrowers
+            </a>
+
+            <a href="borrowing.html" class="bh-nav-link">
+                <span>04</span> Borrowing
+            </a>
+
+            <a href="returns.html" class="bh-nav-link active">
+                <span>05</span> Returns
+            </a>
+
+            <a href="transactions.html" class="bh-nav-link">
+                <span>06</span> Transactions
+            </a>
+        </nav>
+
+        <button type="button" id="logoutBtn" class="bh-logout">
+            SIGN OUT ↗
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="bh-main">
+
+        <!-- PAGE META -->
+        <div class="bh-page-meta">
+            <span>COLLECTION MANAGEMENT / RETURNS</span>
+            <span>RECORD NO. 005</span>
+        </div>
+
+
+        <!-- HERO -->
+        <section class="bh-hero returns-hero">
+
+            <div class="bh-hero-copy">
+
+                <span class="bh-eyebrow">
+                    <span class="bh-eyebrow-line"></span>
+                    CIRCULATION DEPARTMENT — 05
+                </span>
+
+                <h1>
+                    Every Book<br>
+                    <em>Returns Home.</em>
+                </h1>
+
+                <p>
+                    Track borrowed materials, monitor overdue books,
+                    and record every successful return to the collection.
+                </p>
+
+                <div class="bh-hero-bottom">
+                    <span>RETURN & INVENTORY REGISTER</span>
+                    <span>EST. MMXXVI</span>
+                </div>
+
             </div>
 
-            <p class="nav-heading">MAIN MENU</p>
+            <div class="bh-hero-art returns-hero-art">
 
-            <nav class="sidebar-nav">
-                <a href="../dashboard.html" class="nav-item">Dashboard</a>
-                <a href="books.html" class="nav-item">Books</a>
-                <a href="borrowers.html" class="nav-item">Borrowers</a>
-                <a href="borrowing.html" class="nav-item">Borrowing</a>
-                <a href="returns.html" class="nav-item active">Returns</a>
-                <a href="transactions.html" class="nav-item">Transactions</a>
-            </nav>
+                <span class="returns-art-label">ARCHIVE RECORD / 005</span>
 
-            <div class="sidebar-bottom">
-                <button class="logout-btn" id="logoutBtn">Sign Out</button>
-            </div>
-        </aside>
+                <div class="returns-book-illustration">
 
-        <main class="main-content">
+                    <div class="returns-book">
+                        <div class="returns-book-top">BOOKHAVEN LIBRARY</div>
 
-            <header class="topbar">
-                <div>
-                    <h1>Book Returns</h1>
-                    <p>Manage returned books and monitor overdue loans.</p>
-                </div>
-            </header>
-
-            <section class="dashboard-content">
-
-                <div class="returns-summary">
-                    <div class="summary-card">
-                        <p>Active Borrowings</p>
-                        <h2 id="activeReturnsCount">0</h2>
-                    </div>
-
-                    <div class="summary-card">
-                        <p>Overdue Books</p>
-                        <h2 id="overdueReturnsCount">0</h2>
-                    </div>
-
-                    <div class="summary-card">
-                        <p>Returned Today</p>
-                        <h2 id="returnedTodayCount">0</h2>
-                    </div>
-                </div>
-
-                <section class="returns-section">
-                    <div class="section-header">
-                        <div>
-                            <h2>Books Awaiting Return</h2>
-                            <p>Process returns for currently borrowed books.</p>
+                        <div class="returns-book-title">
+                            RETURN<br>
+                            TO<br>
+                            SHELF
                         </div>
 
-                        <input
-                            type="search"
-                            id="searchReturns"
-                            placeholder="Search borrower or book..."
-                            aria-label="Search returns"
-                        >
+                        <div class="returns-book-bottom">
+                            CIRCULATION RECORD
+                        </div>
                     </div>
 
-                    <div class="table-container">
-                        <table class="returns-table">
-                            <thead>
-                                <tr>
-                                    <th>Book</th>
-                                    <th>Borrower</th>
-                                    <th>Borrow Date</th>
-                                    <th>Due Date</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
-                                </tr>
-                            </thead>
+                    <div class="returns-book-pages"></div>
 
-                            <tbody id="returnsTable">
-                                <tr>
-                                    <td colspan="6" class="empty-message">
-                                        Loading borrowing records...
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
+                </div>
+
+                <div class="returns-art-caption">
+                    <span>FIG. 05</span>
+                    <span>THE RETURN COLLECTION</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RETURN STATISTICS -->
+        <section class="bh-stat-section returns-stat-section">
+
+            <div class="bh-section-heading">
+                <div>
+                    <span class="bh-section-index">01 / COLLECTION STATUS</span>
+                    <h2>Return Overview</h2>
+                </div>
+
+                <span class="bh-section-note">LIVE RECORDS</span>
+            </div>
+
+
+            <section class="bh-stat-grid returns-stat-grid">
+
+    <article class="bh-stat">
+        <span class="return-stat-index">01</span>
+        <div class="return-stat-number" id="activeReturnsCount">0</div>
+        <h3>ACTIVE BORROWINGS</h3>
+        <p>Books awaiting return</p>
+    </article>
+
+    <article class="bh-stat">
+        <span class="return-stat-index">02</span>
+        <div class="return-stat-number" id="overdueReturnsCount">0</div>
+        <h3>OVERDUE BOOKS</h3>
+        <p>Past their expected return date</p>
+    </article>
+
+    <article class="bh-stat">
+        <span class="return-stat-index">03</span>
+        <div class="return-stat-number" id="returnedTodayCount">0</div>
+        <h3>RETURNED TODAY</h3>
+        <p>Successfully processed today</p>
+    </article>
 
             </section>
-        </main>
-    </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/supabase.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/returns.js"></script>
+        </section>
+
+
+        <!-- RETURNS TABLE -->
+        <section class="bh-ledger-section returns-panel">
+
+            <div class="bh-section-heading returns-table-heading">
+
+                <div>
+                    <span class="bh-section-index">02 / PENDING RETURNS</span>
+
+                    <h2>Books Awaiting Return</h2>
+
+                    <p class="bh-section-description">
+                        Review current borrowing records and process returned materials.
+                    </p>
+                </div>
+
+                <div class="returns-search">
+                    <label for="searchReturns">SEARCH THE REGISTER</label>
+
+                    <input
+                        type="search"
+                        id="searchReturns"
+                        placeholder="Search borrower or book..."
+                        aria-label="Search returns"
+                    >
+                </div>
+
+            </div>
+
+
+            <div class="bh-table-wrap">
+                <table class="bh-table returns-table">
+
+                    <thead>
+                        <tr>
+                            <th>BOOK TITLE</th>
+                            <th>BORROWER</th>
+                            <th>DATE BORROWED</th>
+                            <th>DUE DATE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="returnsTable">
+                        <tr>
+                            <td colspan="6" class="bh-loading">
+                                RETRIEVING CIRCULATION RECORDS...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+
+            <div class="returns-table-footer">
+                <span>BOOKHAVEN / CIRCULATION REGISTER</span>
+                <span>ALL ACTIVE RECORDS ARE DISPLAYED</span>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="bh-footer">
+            <span>BOOKHAVEN — THE CATALOG BUREAU</span>
+            <span>THE RETURN REGISTER / 2026</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/returns.js"></script>
+
 </body>
 </html>

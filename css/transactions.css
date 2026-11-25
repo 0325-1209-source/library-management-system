@@ -1,138 +1,461 @@
 
-/* Transaction Statistics */
-.transaction-stats {
-    margin-bottom: 30px;
+/* =========================================
+   BOOKHAVEN — TRANSACTIONS PAGE
+   Institutional Archive × Brutalism
+========================================= */
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.transactions-hero {
+    position: relative;
+    overflow: hidden;
 }
 
-/* Transaction Section */
-.transaction-section {
-    margin-bottom: 25px;
+.transactions-hero-art {
+    min-height: 280px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(132, 89, 43, 0.16),
+            rgba(68, 45, 28, 0.1)
+        );
 }
+
+.transactions-art-label,
+.transactions-art-caption {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    color: #442D1C;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.transactions-document {
+    width: 190px;
+    min-height: 190px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #F4EBD9;
+    border: 1px solid #84592B;
+    border-top: 7px solid #743014;
+    box-shadow: 12px 14px 8px rgba(68, 45, 28, 0.18);
+    transform: rotate(4deg);
+}
+
+.transactions-document-top,
+.transactions-document-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #84592B;
+    font-family: monospace;
+    font-size: 7px;
+    letter-spacing: 1px;
+}
+
+.transactions-document-title {
+    margin: 15px 0;
+    color: #442D1C;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.transactions-document-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.transactions-document-lines span {
+    display: block;
+    height: 2px;
+    background: rgba(132, 89, 43, 0.35);
+}
+
+.transactions-document-lines span:nth-child(2) {
+    width: 85%;
+}
+
+.transactions-document-lines span:nth-child(3) {
+    width: 70%;
+}
+
+.transactions-document-lines span:nth-child(4) {
+    width: 90%;
+}
+
+
+/* =========================================
+   STATISTICS — FOUR EQUAL COLUMNS
+========================================= */
+
+.transactions-stat-section {
+    margin-bottom: 40px;
+}
+
+.transactions-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    margin-top: 20px;
+    background: #F4EBD9;
+    border: 1px solid #84592B;
+}
+
+.transactions-stat-item {
+    min-width: 0;
+    min-height: 155px;
+    padding: 25px 22px;
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    background: transparent;
+    border: none;
+    border-right: 1px solid rgba(68, 45, 28, 0.25);
+    box-shadow: none;
+}
+
+.transactions-stat-item:last-child {
+    border-right: none;
+}
+
+.transaction-stat-number {
+    display: block;
+    margin-bottom: 12px;
+    color: #743014;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    line-height: 1;
+}
+
+.transactions-stat-item h3 {
+    margin: 0 0 7px;
+    color: #442D1C;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+.transactions-stat-item p {
+    margin: 0;
+    color: #76634D;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.transaction-stat-index {
+    position: absolute;
+    top: 15px;
+    right: 16px;
+    color: #9D9167;
+    font-family: monospace;
+    font-size: 10px;
+}
+
+
+/* =========================================
+   TRANSACTION SECTION
+========================================= */
+
+.transaction-section {
+    margin-bottom: 35px;
+}
+
+.transaction-section .bh-section-heading {
+    align-items: flex-start;
+}
+
+.bh-section-description {
+    margin: 9px 0 0;
+    color: #76634D;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.transaction-record-label {
+    min-width: 110px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border: 1px solid #C9B99D;
+    color: #84592B;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.transaction-record-label strong {
+    color: #442D1C;
+    font-size: 15px;
+}
+
+
+/* =========================================
+   SEARCH AND FILTER
+========================================= */
 
 .transaction-controls {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin: 20px 0;
+    align-items: flex-end;
+    gap: 18px;
+    margin: 25px 0 20px;
 }
 
-.search-group {
+.transaction-search,
+.transaction-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.transaction-search {
     flex: 1;
     max-width: 400px;
 }
 
-.search-group input,
-.filter-group select {
+.transaction-filter {
+    width: 210px;
+}
+
+.transaction-search label,
+.transaction-filter label {
+    color: #743014;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+#transactionSearch,
+#statusFilter {
     width: 100%;
+    min-height: 43px;
     padding: 11px 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #334155;
-    font-family: Arial, sans-serif;
-    font-size: 13px;
+    border: 1px solid #C9B99D;
+    border-radius: 0;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #F9F3E8;
+    color: #442D1C;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    transition: border-color 0.2s, background 0.2s;
 }
 
-.search-group input:focus,
-.filter-group select:focus {
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+#transactionSearch:focus,
+#statusFilter:focus {
+    border-color: #84592B;
+    background: #FFF9EF;
+    box-shadow: 3px 3px 0 rgba(132, 89, 43, 0.12);
 }
 
-.filter-group {
-    width: 190px;
-}
 
-/* Transaction Table */
-.transaction-section .table-responsive {
+/* =========================================
+   TRANSACTION TABLE
+========================================= */
+
+.bh-table-wrap {
     width: 100%;
     overflow-x: auto;
 }
 
-.transaction-section table {
+.transactions-table {
     width: 100%;
+    min-width: 1000px;
     border-collapse: collapse;
     white-space: nowrap;
 }
 
-.transaction-section th,
-.transaction-section td {
-    padding: 14px;
+.transactions-table th {
+    padding: 14px 15px;
+    border-bottom: 1px solid #84592B;
+    background: rgba(157, 145, 103, 0.16);
+    color: #743014;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
     text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-    font-size: 13px;
 }
 
-.transaction-section th {
-    background: #f8fafc;
-    color: #64748b;
-    font-weight: 600;
-}
-
-.transaction-section td {
-    color: #334155;
-}
-
-.transaction-section tbody tr:hover {
-    background: #f8fafc;
-}
-
-.transaction-section .empty-message {
-    text-align: center;
-    padding: 25px;
-    color: #64748b;
-}
-
-/* Transaction Status */
-.transaction-status {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-}
-
-.status-borrowed {
-    background: #fef3c7;
-    color: #92400e;
-}
-
-.status-returned {
-    background: #dcfce7;
-    color: #166534;
-}
-
-.status-overdue {
-    background: #fee2e2;
-    color: #b91c1c;
-}
-
-/* Transaction Footer */
-.transaction-footer {
-    display: flex;
-    justify-content: flex-end;
-    padding-top: 18px;
-    color: #64748b;
+.transactions-table td {
+    padding: 15px;
+    border-bottom: 1px solid rgba(68, 45, 28, 0.13);
+    color: #442D1C;
     font-size: 12px;
 }
 
-/* Responsive Design */
+.transactions-table tbody tr {
+    transition: background 0.2s;
+}
+
+.transactions-table tbody tr:hover {
+    background: rgba(232, 209, 167, 0.25);
+}
+
+.transactions-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transactions-table .bh-loading,
+.transactions-table .empty-message {
+    padding: 30px 15px;
+    color: #8B7B65;
+    font-family: monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+
+/* =========================================
+   TRANSACTION STATUS
+========================================= */
+
+.transaction-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 0;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.status-borrowed {
+    background: #E8D1A7;
+    color: #743014;
+}
+
+.status-returned {
+    background: #DCE5CE;
+    color: #3E5630;
+}
+
+.status-overdue {
+    background: #743014;
+    color: #F4EBD9;
+}
+
+
+/* =========================================
+   TRANSACTION FOOTER
+========================================= */
+
+.transaction-table-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(68, 45, 28, 0.15);
+    color: #8B7B65;
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .transactions-stat-item {
+        padding: 22px 15px;
+    }
+
+    .transaction-stat-number {
+        font-size: 36px;
+    }
+
+    .transactions-stat-item h3 {
+        font-size: 9px;
+    }
+
+    .transactions-stat-item p {
+        font-size: 10px;
+    }
+
+    .transaction-table-heading {
+        align-items: flex-start;
+    }
+
+}
+
 @media (max-width: 700px) {
+
+    .transactions-hero-art {
+        min-height: 230px;
+    }
+
+    .transactions-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .transactions-stat-item {
+        min-height: 135px;
+        padding: 22px 15px;
+        border-bottom: 1px solid rgba(68, 45, 28, 0.25);
+    }
+
+    .transactions-stat-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .transactions-stat-item:nth-child(3),
+    .transactions-stat-item:nth-child(4) {
+        border-bottom: none;
+    }
+
+    .transaction-stat-number {
+        font-size: 34px;
+    }
+
     .transaction-controls {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .search-group,
-    .filter-group {
+    .transaction-search,
+    .transaction-filter {
         width: 100%;
         max-width: none;
     }
 
-    .transaction-section {
-        padding: 18px;
+    .transaction-record-label {
+        display: none;
     }
+
+    .transaction-table-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .transaction-section {
+        margin-bottom: 28px;
+    }
+
 }
