@@ -1,3 +1,4 @@
+
 /* =========================================
    BOOKHAVEN — BOOK MANAGEMENT
    Institutional Archive × Brutalism
@@ -420,22 +421,26 @@
 
 /* =========================================
    BOOK TABLE
+   Fit all columns without horizontal scroll
 ========================================= */
 
 .bh-books-table-wrap {
     width: 100%;
-    overflow-x: auto;
+    max-width: 100%;
+    overflow-x: visible;
     border-top: 1px solid var(--bh-line);
 }
 
 .bh-books-table {
     width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
     border-collapse: collapse;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .bh-books-table th {
-    padding: 14px 16px;
+    padding: 14px 10px;
     border-bottom: 1px solid var(--bh-caramel);
     background: rgba(157, 145, 103, 0.16);
     color: var(--bh-wine);
@@ -443,14 +448,17 @@
     font-family: "Courier New", monospace;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+    overflow-wrap: anywhere;
 }
 
 .bh-books-table td {
-    padding: 16px;
+    padding: 16px 10px;
     border-bottom: 1px solid rgba(68, 45, 28, 0.13);
     color: var(--bh-cocoa);
     font-size: 12px;
+    overflow-wrap: anywhere;
+    word-break: normal;
 }
 
 .bh-books-table tbody tr {
@@ -731,10 +739,6 @@
         grid-template-columns: 1fr 0.7fr;
     }
 
-    .bh-books-table {
-        min-width: 850px;
-    }
-
 }
 
 
@@ -759,6 +763,23 @@
     .bh-books-section-heading {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .bh-books-table th {
+        padding: 12px 7px;
+        font-size: 9px;
+    }
+
+    .bh-books-table td {
+        padding: 13px 7px;
+        font-size: 11px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        margin: 2px 2px 2px 0;
+        padding: 6px 7px;
+        font-size: 8px;
     }
 
 }
@@ -820,6 +841,24 @@
     .bh-books-footer {
         flex-direction: column;
         line-height: 1.7;
+    }
+
+    .bh-books-table th {
+        padding: 10px 5px;
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .bh-books-table td {
+        padding: 11px 5px;
+        font-size: 10px;
+    }
+
+    .edit-btn,
+    .delete-btn {
+        display: block;
+        width: 100%;
+        margin: 3px 0;
     }
 
     .modal-content {

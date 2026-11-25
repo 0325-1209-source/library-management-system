@@ -53,7 +53,6 @@ async function loadBooks() {
     rebuildDataStructures();
     renderBooks();
     updateStatistics();
-    renderRelatedBooks();
 }
 
 function rebuildDataStructures() {
@@ -71,8 +70,8 @@ function rebuildDataStructures() {
     for (let i = 0; i < books.length; i++) {
         for (let j = i + 1; j < books.length; j++) {
             if (
-                books[i].category.toLowerCase() ===
-                books[j].category.toLowerCase()
+                (books[i].category || "").toLowerCase() ===
+                (books[j].category || "").toLowerCase()
             ) {
                 bookGraph.connectBooks(books[i], books[j]);
             }
@@ -127,59 +126,6 @@ function updateStatistics() {
     document.getElementById("totalTitles").textContent = totalTitles;
     document.getElementById("totalCopies").textContent = totalCopies;
     document.getElementById("availableCopies").textContent = availableCopies;
-}
-
-function renderRelatedBooks() {
-    let section = document.getElementById("relatedBooks");
-
-    if (!section) {
-        section = document.createElement("section");
-        section.id = "relatedBooks";
-        document.querySelector(".books-section").after(section);
-    }
-
-    const categoryNames = categoryTree.getCategories();
-
-    section.innerHTML = `
-        <h3>Book Categories</h3>
-        ${
-            categoryNames.length
-                ? categoryNames.map(category => {
-                    const count = books.filter(
-                        book => book.category === category
-                    ).length;
-
-                    return `<p><strong>${escapeHTML(category)}</strong> — ${count} book title(s)</p>`;
-                }).join("")
-                : "<p>No categories available.</p>"
-        }
-        <h3 style="margin-top: 20px;">Related Books</h3>
-        <p>Books are grouped by category. Select a book in the collection to see related titles.</p>
-    `;
-}
-
-function showRelatedBooks(bookId) {
-    const book = books.find(item => String(item.id) === String(bookId));
-    if (!book) return;
-
-    const relatedIds = bookGraph.getRelatedBooks(book.id);
-
-    const related = books.filter(item =>
-        relatedIds.includes(item.id)
-    );
-
-    const section = document.getElementById("relatedBooks");
-
-    section.innerHTML = `
-        <h3>Related Books: ${escapeHTML(book.title)}</h3>
-        ${
-            related.length
-                ? related.map(item =>
-                    `<p>${escapeHTML(item.title)} — ${escapeHTML(item.author)}</p>`
-                ).join("")
-                : "<p>No other books in this category.</p>"
-        }
-    `;
 }
 
 function openModal(book = null) {
@@ -337,7 +283,7 @@ function searchBooks() {
         book.author.toLowerCase().includes(keyword) ||
         (book.isbn || "").toLowerCase().includes(keyword) ||
         String(book.publicationYear || "").includes(keyword) ||
-        book.category.toLowerCase().includes(keyword)
+        (book.category || "").toLowerCase().includes(keyword)
     );
 
     renderBooks(filtered);
@@ -369,16 +315,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (deleteId) {
             deleteBook(deleteId);
-        }
-    });
-
-    tableBody.addEventListener("dblclick", event => {
-        const row = event.target.closest("tr");
-        if (!row) return;
-
-        const editButton = row.querySelector("[data-edit]");
-        if (editButton) {
-            showRelatedBooks(editButton.dataset.edit);
         }
     });
 
