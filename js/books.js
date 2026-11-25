@@ -34,15 +34,21 @@ async function loadBooks() {
         return;
     }
 
-    books = data.map(item => new Book(
-        item.id,
-        item.title,
-        item.author,
-        item.isbn,
-        item.category,
-        item.quantity,
-        item.available
-    ));
+    books = data.map(item => {
+        const book = new Book(
+            item.id,
+            item.title,
+            item.author,
+            item.isbn,
+            item.category,
+            item.quantity,
+            item.available
+        );
+
+        book.publicationYear = item.publication_year;
+
+        return book;
+    });
 
     rebuildDataStructures();
     renderBooks();
@@ -78,7 +84,7 @@ function renderBooks(list = books) {
     if (list.length === 0) {
         tableBody.innerHTML = `
             <tr>
-                <td colspan="7">No books found.</td>
+                <td colspan="8">No books found.</td>
             </tr>
         `;
         return;
@@ -89,6 +95,7 @@ function renderBooks(list = books) {
             <td>${escapeHTML(book.title)}</td>
             <td>${escapeHTML(book.author)}</td>
             <td>${escapeHTML(book.isbn || "—")}</td>
+            <td>${escapeHTML(book.publicationYear || "—")}</td>
             <td>${escapeHTML(book.category)}</td>
             <td>${book.quantity}</td>
             <td>
@@ -182,6 +189,7 @@ function openModal(book = null) {
     document.getElementById("bookTitle").value = book?.title ?? "";
     document.getElementById("bookAuthor").value = book?.author ?? "";
     document.getElementById("bookISBN").value = book?.isbn ?? "";
+    document.getElementById("bookYear").value = book?.publicationYear ?? "";
     document.getElementById("bookCategory").value = book?.category ?? "";
     document.getElementById("bookQuantity").value = book?.quantity ?? 1;
 
@@ -216,10 +224,20 @@ async function saveBook(event) {
     const title = document.getElementById("bookTitle").value.trim();
     const author = document.getElementById("bookAuthor").value.trim();
     const isbn = document.getElementById("bookISBN").value.trim() || null;
+    const publicationYear = Number(document.getElementById("bookYear").value);
     const category = document.getElementById("bookCategory").value.trim();
     const quantity = Number(document.getElementById("bookQuantity").value);
 
-    if (!title || !author || !category || !Number.isInteger(quantity) || quantity < 1) {
+    if (
+        !title ||
+        !author ||
+        !category ||
+        !Number.isInteger(publicationYear) ||
+        publicationYear < 1 ||
+        publicationYear > 2100 ||
+        !Number.isInteger(quantity) ||
+        quantity < 1
+    ) {
         showMessage("Please enter valid book information.");
         return;
     }
@@ -255,6 +273,7 @@ async function saveBook(event) {
         title,
         author,
         isbn,
+        publication_year: publicationYear,
         category,
         quantity,
         available
@@ -317,6 +336,7 @@ function searchBooks() {
         book.title.toLowerCase().includes(keyword) ||
         book.author.toLowerCase().includes(keyword) ||
         (book.isbn || "").toLowerCase().includes(keyword) ||
+        String(book.publicationYear || "").includes(keyword) ||
         book.category.toLowerCase().includes(keyword)
     );
 
